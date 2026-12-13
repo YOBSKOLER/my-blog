@@ -1,22 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f3ed">
-    <title>Le Carnet - mes articles</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body>
-    <header class="site-shell site-header">
-        <a href="{{ route('posts') }}" class="wordmark">
-            <span class="wordmark-mark" aria-hidden="true">c.</span>
-            <span>LE CARNET</span>
-        </a>
-        <a href="{{ route('posts.create') }}" class="text-link">Écrire un article <span aria-hidden="true">↗</span></a>
-    </header>
+<x-layout>
 
     <main class="site-shell page-main">
         <section class="page-intro">
@@ -48,6 +30,5 @@
             @endif
         </section>
     </main>
-</body>
 
-</html>
+</x-layout>

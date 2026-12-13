@@ -1,22 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f3ed">
-    <title>Modifier l’article - Le Carnet</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body>
-    <header class="site-shell site-header">
-        <a href="{{ route('posts') }}" class="wordmark">
-            <span class="wordmark-mark" aria-hidden="true">c.</span>
-            <span>LE CARNET</span>
-        </a>
-        <a href="{{ route('posts.show', $posts) }}" class="text-link">← Retour à l’article</a>
-    </header>
+<x-layout>
 
     <main class="site-shell page-main">
         <section class="form-wrap">
@@ -60,6 +42,4 @@
             </form>
         </section>
     </main>
-</body>
-
-</html>
+</x-layout>
