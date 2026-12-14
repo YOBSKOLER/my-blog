@@ -7,7 +7,7 @@
                 <h1 class="display-title">Une idée<br>prend forme.</h1>
             </div>
 
-            <form action="{{ route('posts.store') }}" method="POST" class="form-panel">
+            <form action="{{ route('posts.store') }}" method="POST" class="form-panel" style="border-radius: 6px; border-color: var(--line); background: #FFFEFA; box-shadow: 0 18px 45px rgb(32 33 31 / 6%);">
                 @csrf
                 <label class="field">
                     <span class="field-label">Titre</span>
@@ -28,7 +28,7 @@
 
                 <div class="form-actions">
                     <a href="{{ route('posts') }}" class="text-link">Annuler</a>
-                    <button type="submit" class="button button-primary">Publier l’article ↗</button>
+                    <button type="submit" class="button button-primary" style="background: var(--coral); color: #FFFEFA;">Publier l’article ↗</button>
                 </div>
             </form>
         </section>

@@ -27,10 +27,10 @@ class RegisteredUserController extends Controller
             'password' => bcrypt($request->password),
         ]);
 
-        // Log the user in
-        // auth()->login($user);
+        auth()->login($user);
+        $request->session()->regenerate();
 
-        // Redirect to the posts page
+        // Redirect the newly authenticated user to the posts page
         return redirect()->route('posts');
     }
 }

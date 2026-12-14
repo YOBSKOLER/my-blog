@@ -9,8 +9,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
-    <x-header />
+<body style="background-color: var(--paper); color: var(--ink);">
+    @if (! request()->routeIs('login', 'register'))
+        <x-header />
+    @endif
     <main>
         {{ $slot }}
     </main>

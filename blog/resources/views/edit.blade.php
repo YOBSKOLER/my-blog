@@ -7,7 +7,7 @@
                 <h1 class="display-title">Modifier<br>votre article.</h1>
             </div>
 
-            <form action="{{ route('posts.update', $posts) }}" method="POST" class="form-panel">
+            <form action="{{ route('posts.update', $posts) }}" method="POST" class="form-panel" style="border-radius: 6px; border-color: var(--line); background: #FFFEFA; box-shadow: 0 18px 45px rgb(32 33 31 / 6%);">
                 @csrf
                 @method('PATCH')
                 <label class="field">
@@ -31,7 +31,7 @@
                     <button type="submit" form="delete-form" class="button button-danger">Supprimer</button>
                     <div class="action-group">
                         <a href="{{ route('posts.show', $posts) }}" class="button button-secondary">Annuler</a>
-                        <button type="submit" class="button button-primary">Enregistrer les changements</button>
+                        <button type="submit" class="button button-primary" style="background: var(--coral); color: #FFFEFA;">Enregistrer les changements</button>
                     </div>
                 </div>
             </form>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">Logo Le Carnet</title>
+  <desc id="description">Monogramme c. dans un cercle corail</desc>
+  <circle cx="32" cy="32" r="32" fill="#C44F38"/>
+  <text x="32" y="43" fill="#FFFEFA" font-family="Georgia, 'Times New Roman', serif" font-size="36" text-anchor="middle">c.</text>
+</svg>

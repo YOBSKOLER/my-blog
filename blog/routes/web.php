@@ -1,12 +1,17 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/register',[RegisteredUserController::class,'index']);
-Route::post('/register',[RegisteredUserController::class,'create'])->name('register');
+Route::get('/register', [RegisteredUserController::class, 'index'])->name('register');
+Route::post('/register', [RegisteredUserController::class, 'create']);
+
+Route::get('/login', [LoginController::class, 'index'])->name('login');
+Route::post('/login', [LoginController::class, 'store']);
+Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
 Route::get('/',[PostController::class,'index'])->name('posts');
 
