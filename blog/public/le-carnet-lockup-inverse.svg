@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 397 130" width="397" height="130" role="img" aria-labelledby="title desc">
+  <title id="title">Le Carnet — lockup inversé</title>
+  <desc id="desc">Logo monochrome crème sur fond charbon</desc>
+  <defs>
+    <filter id="cream" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="1 1"/>
+        <feFuncG type="table" tableValues="0.996 0.996"/>
+        <feFuncB type="table" tableValues="0.980 0.980"/>
+        <feFuncA type="identity"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="397" height="130" fill="#20211F"/>
+  <image href="le-carnet-lockup-mono.svg" x="0" y="0" width="397" height="130" filter="url(#cream)"/>
+</svg>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +13,11 @@ Route::post('/register', [RegisteredUserController::class, 'create']);
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'store']);
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+Route::view('/a-propos', 'about')->name('about');
+Route::get('/legal/{document}', [LegalController::class, 'show'])
+    ->whereIn('document', ['confidentialite', 'conditions-generales', 'conditions-pages', 'cookies', 'copyright'])
+    ->name('legal.show');
 
 Route::get('/',[PostController::class,'index'])->name('posts');
 

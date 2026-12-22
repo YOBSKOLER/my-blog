@@ -11,7 +11,7 @@
                 @csrf
 
                 <div style="text-align: center; margin-bottom: 2px;">
-                    <img src="{{ asset('logo-carnet.svg') }}" alt="Le Carnet" width="44" height="44" style="display: block; margin: 0 auto 12px;">
+                    <img src="{{ asset('le-carnet-monogram.svg') }}" alt="Le Carnet" width="44" height="44" style="display: block; margin: 0 auto 12px;">
                     <h2 style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 400;">Connexion à votre compte</h2>
                 </div>
 

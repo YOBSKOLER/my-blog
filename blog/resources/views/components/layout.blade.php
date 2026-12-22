@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f3ed">
-    <title>Le Carnet - mes articles</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('le-carnet-monogram-compact.svg') }}">
+    <title>@yield('title', 'Le Carnet — idées, articles et expériences')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -16,6 +17,7 @@
     <main>
         {{ $slot }}
     </main>
+    <x-footer />
 </body>
 
 </html>
