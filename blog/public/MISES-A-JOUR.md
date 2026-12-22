@@ -43,7 +43,7 @@ J'avais proposé la direction 04, la plus distinctive. Tu ne l'as pas aimée. Ra
 
 Refonte complète pour répondre à ces critiques :
 
-- **Le « c »** : vraie lettre Cormorant Garamond (graisse 600), avec pleins et déliés, au lieu de ma construction géométrique.
+- **Le « c »** : vraie lettre minuscule Cormorant Garamond (graisse 600), convertie en tracé, avec pleins et déliés.
 - **Le point** : cercle terracotta posé sur la ligne de base, avec un espace après le « c » pour ne pas toucher la terminaison basse.
 - **Légèreté** : plus de contenant, deux filets olive fins.
 - **Le nom** : « LE CARNET » en Cormorant Garamond, espacé, sur la même ligne de base que le « c ».
@@ -51,7 +51,7 @@ Refonte complète pour répondre à ces critiques :
 
 Fichiers livrés :
 
-- `le-carnet-lockup.svg` (couleur, sur fond papier)
+- `le-carnet-lockup.svg` (couleur, fond transparent)
 - `le-carnet-lockup-mono.svg`
 - `le-carnet-monogram.svg`
 - `le-carnet-monogram-mono.svg`
@@ -111,6 +111,10 @@ Ton fichier : disque terracotta, cercle clair à 32 % d'opacité, « C » majusc
 
 ## Points à surveiller
 
+- Le glyphe « c » a été remplacé par le vrai c minuscule de Cormorant Garamond SemiBold 600, converti en tracé. Sa taille et l'espacement du lockup sont réglés pour qu'il reste lisible dans l'en-tête.
+- Le fond papier a été retiré du lockup couleur ; SVG et PNG sont transparents pour se fondre dans le fond texturé du site.
+- Le lockup du header a été agrandi à 225 px sur desktop et 165 px sur mobile pour mieux rendre le monogramme.
+- Le guide a été synchronisé et les exports PNG ont été régénérés.
 - À 24 px, les filets olive deviennent des traits gris et le point est minuscule : le favicon utilise donc le monogramme compact sans filets.
 - Les tailles minimales du guide (140 px pour le lockup, 32 px pour le monogramme) sont des estimations à vérifier sur tes vrais supports.
 - Le terracotta reste un accent : pas de grandes surfaces, pas de dégradé.

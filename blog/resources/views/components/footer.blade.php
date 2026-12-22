@@ -1,8 +1,8 @@
 <footer class="site-footer">
     <div class="site-shell footer-shell">
         <div class="footer-main">
-            <a class="footer-wordmark" href="{{ route('posts') }}" aria-label="Le Carnet — accueil">
-                <img src="{{ asset('le-carnet-monogram.svg') }}" alt="" width="36" height="36">
+            <a href="{{ route('posts') }}" class="header-logo" aria-label="Le Carnet — accueil">
+                <img src="{{ asset('le-carnet-lockup.svg') }}" alt="" width="397" height="130">
             </a>
 
             <nav class="footer-navigation" aria-label="Liens de pied de page">

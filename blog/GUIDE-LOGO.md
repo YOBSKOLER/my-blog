@@ -1,12 +1,14 @@
 # Le Carnet — Guide d'utilisation du logo
 
-Le logo est un monogramme **« c. »** (un « c » en Cormorant Garamond, converti en tracé, un point terracotta et deux filets olive évoquant les lignes d'un carnet) accompagné du nom **LE CARNET**. Le nom s'écrit toujours en entier, avec « LE ». Les SVG canoniques sont les quatre fichiers `le-carnet-*` ci-dessous ; les anciens fichiers `logo-carnet-*` sont des pistes antérieures et ne doivent plus être utilisés dans l'interface.
+Le logo est un monogramme **« c. »** (un « c » minuscule en Cormorant Garamond SemiBold 600, converti en tracé, un point terracotta et deux filets olive évoquant les lignes d'un carnet) accompagné du nom **LE CARNET**. Le nom s'écrit toujours en entier, avec « LE ». Les SVG canoniques sont les fichiers `le-carnet-*` ci-dessous ; les anciens fichiers `logo-carnet-*` sont des pistes antérieures et ne doivent plus être utilisés dans l'interface.
+
+Dans le lockup, le « c » est dimensionné pour rester lisible dans l'en-tête tout en conservant le tracé minuscule de Cormorant Garamond.
 
 ## 1. Les variantes
 
 | Fichier | Variante | Fond | Usage principal |
 |---|---|---|---|
-| `le-carnet-lockup.svg` | Lockup horizontal, couleur | Papier `#F5F3ED` (fond inclus) | Logo principal |
+| `le-carnet-lockup.svg` | Lockup horizontal, couleur | Transparent | Logo principal |
 | `le-carnet-lockup-mono.svg` | Lockup horizontal, monochrome charbon | Transparent | Impression noir et blanc, tampons, fonds clairs imposés |
 | `le-carnet-monogram.svg` | Monogramme « c. », couleur | Transparent | Espaces carrés ou petits |
 | `le-carnet-monogram-mono.svg` | Monogramme « c. », monochrome charbon | Transparent | Petits formats en une seule couleur |
@@ -55,7 +57,7 @@ Utilise `le-carnet-lockup-inverse.svg` exclusivement sur un fond charbon `#20211
 
 Règles :
 - Le terracotta sert **uniquement** de point d'accent. Pas de grandes surfaces terracotta, pas de dégradé.
-- Dans le lockup couleur, le point est terracotta, le « c » charbon et les filets olive.
+- Dans le lockup couleur, le point est terracotta, le « c » minuscule charbon et les filets olive. Le lockup est transparent afin de se fondre dans le fond du site ; place-le sur papier ou crème.
 - Les variantes monochromes remplacent ces trois couleurs par le charbon `#20211F` ; la version inversée est crème sur charbon.
 
 ## 4. Fonds autorisés
@@ -94,7 +96,8 @@ Dans une phrase, écris le nom **Le Carnet** (majuscules sur L et C), sans capit
 
 ## 8. Fichiers et format
 
-- Tous les logos canoniques sont en **SVG** : ils restent nets à toutes les tailles et le nom est converti en tracés, donc aucune police n'est nécessaire.
+- Tous les logos canoniques sont en **SVG** : ils restent nets à toutes les tailles et le monogramme ainsi que le nom sont convertis en tracés, donc aucune police n'est nécessaire.
 - Pour un site web, utilise le SVG directement. Pour les réseaux sociaux et les documents qui n'acceptent pas le SVG, les exports **PNG** sont dans `public/exports/` : monogramme `1024 × 1024 px`, lockup `2000 × 655 px`.
+- Les deux exports PNG ont un fond transparent ; compose le lockup sur le fond papier `#F5F3ED` pour les présentations.
 - Garde toujours les SVG d'origine comme fichiers de référence.
 - Dans le site, le lockup couleur est utilisé dans l'en-tête et sur « À propos », le monogramme couleur dans le pied de page et les écrans de connexion/inscription, et le monogramme compact comme favicon.

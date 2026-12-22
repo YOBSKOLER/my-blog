@@ -53,8 +53,8 @@
                 </label>
 
                 <button type="submit" class="button button-primary"
-                    style="width: 100%; min-height: 48px; background: #20211F; color: #FFFEFA; border-radius: 4px;">
-                    Créer mon compte ↗
+                    style="width: 100%; min-height: 48px; background:var(--coral); color: #FFFEFA; border-radius: 4px;">
+                    Créer mon compte 
                 </button>
 
                 <p style="margin: 2px 0 0; color: var(--muted); text-align: center; font-size: 13px;">
