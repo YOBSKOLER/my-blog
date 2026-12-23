@@ -8,7 +8,7 @@
                 <p class="intro-copy">Un endroit pour poser les idées et les retrouver.</p>
             </div>
             <a href="{{ route('posts.create') }}" class="button button-primary" style="background: var(--coral); color: #FFFEFA; box-shadow: 0 8px 20px rgb(196 79 56 / 14%);">
-                <span aria-hidden="true">＋</span> Nouvel article
+                Nouvel article
             </a>
         </section>
 

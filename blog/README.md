@@ -21,6 +21,17 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Connexion avec Google et Apple
+
+Les formulaires de connexion et d’inscription proposent Google et Apple. Pour activer les fournisseurs, définissez leurs identifiants dans `.env` et enregistrez exactement les URL de rappel suivantes dans leurs consoles :
+
+- Google : `${APP_URL}/auth/google/callback`
+- Apple : `${APP_URL}/auth/apple/callback`
+
+Google requiert `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET`. Apple requiert `APPLE_CLIENT_ID` ainsi qu’un secret client Apple valide dans `APPLE_CLIENT_SECRET`, ou les paramètres `APPLE_TEAM_ID`, `APPLE_KEY_ID` et `APPLE_PRIVATE_KEY` pour générer le secret depuis une clé privée. La clé privée doit rester hors du dépôt. Apple impose HTTPS pour son cookie nonce sécurisé ; configurez donc une URL publique HTTPS pour les essais Apple. Un secret client Apple statique doit être renouvelé avant son expiration.
+
+Après configuration, exécutez `php artisan migrate`. Les comptes sociaux sont associés à leur identifiant fournisseur et ne sont liés à un compte existant que lorsque l’adresse e-mail est vérifiée par Google ou Apple.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

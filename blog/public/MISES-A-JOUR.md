@@ -111,9 +111,9 @@ Ton fichier : disque terracotta, cercle clair à 32 % d'opacité, « C » majusc
 
 ## Points à surveiller
 
-- Le glyphe « c » a été remplacé par le vrai c minuscule de Cormorant Garamond SemiBold 600, converti en tracé. Sa taille et l'espacement du lockup sont réglés pour qu'il reste lisible dans l'en-tête.
+- Le glyphe « c » a été remplacé par le vrai c minuscule de Cormorant Garamond SemiBold 600, converti en tracé. Son échelle a été augmentée pour qu'il reste lisible et reconnaissable dans l'en-tête.
 - Le fond papier a été retiré du lockup couleur ; SVG et PNG sont transparents pour se fondre dans le fond texturé du site.
-- Le lockup du header a été agrandi à 225 px sur desktop et 165 px sur mobile pour mieux rendre le monogramme.
+- Le lockup du header a été agrandi à 260 px sur desktop et 205 px sur mobile pour mieux rendre le monogramme.
 - Le guide a été synchronisé et les exports PNG ont été régénérés.
 - À 24 px, les filets olive deviennent des traits gris et le point est minuscule : le favicon utilise donc le monogramme compact sans filets.
 - Les tailles minimales du guide (140 px pour le lockup, 32 px pour le monogramme) sont des estimations à vérifier sur tes vrais supports.

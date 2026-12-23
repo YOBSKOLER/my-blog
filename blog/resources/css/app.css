@@ -67,9 +67,9 @@ textarea {
 .header-logo {
     display: inline-flex;
     align-items: center;
-    width: 225px;
+    width: 260px;
     min-width: 140px;
-    max-width: 230px;
+    max-width: 280px;
 }
 
 .header-logo img {
@@ -564,7 +564,7 @@ textarea.field-input {
     }
 
     .header-logo {
-        width: 165px;
+        width: 205px;
         min-width: 140px;
         max-width: 58vw;
     }

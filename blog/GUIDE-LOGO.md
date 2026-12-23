@@ -2,7 +2,7 @@
 
 Le logo est un monogramme **« c. »** (un « c » minuscule en Cormorant Garamond SemiBold 600, converti en tracé, un point terracotta et deux filets olive évoquant les lignes d'un carnet) accompagné du nom **LE CARNET**. Le nom s'écrit toujours en entier, avec « LE ». Les SVG canoniques sont les fichiers `le-carnet-*` ci-dessous ; les anciens fichiers `logo-carnet-*` sont des pistes antérieures et ne doivent plus être utilisés dans l'interface.
 
-Dans le lockup, le « c » est dimensionné pour rester lisible dans l'en-tête tout en conservant le tracé minuscule de Cormorant Garamond.
+Dans le lockup, le « c » est dimensionné pour rester lisible dans l'en-tête tout en conservant le tracé minuscule de Cormorant Garamond. Sa présence visuelle est volontairement forte : il doit rester reconnaissable à côté du nom.
 
 ## 1. Les variantes
 
