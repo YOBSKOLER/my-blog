@@ -197,7 +197,9 @@ export default function Home() {
                   <small>Quelqu’un engage sa réputation.</small>
                 </span>
                 <span className="recommendation-check" aria-label="Recommandation">
-                  ✓
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="m3.5 8.2 2.8 2.8 6.2-6.1" />
+                  </svg>
                 </span>
               </div>
               <div className="card-footer card-footer-split">
