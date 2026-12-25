@@ -274,6 +274,7 @@ Fichiers :
 ### Palette
 
 | Rôle | Couleur | Hex |
+
 |---|---|---|
 | Fond principal 60 % | Papier | `#F5F3ED` |
 | Surface 30 % | Crème | `#FFFEFA` |

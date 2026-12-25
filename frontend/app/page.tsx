@@ -360,9 +360,9 @@ export default function Home() {
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                 </div>
-                <span className="service-list-arrow" aria-hidden="true">
+                {/* <span className="service-list-arrow" aria-hidden="true">
                   ↗
-                </span>
+                </span> */}
               </li>
             ))}
           </ul>
