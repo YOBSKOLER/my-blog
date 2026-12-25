@@ -14,10 +14,10 @@
     @if (! request()->routeIs('login', 'register'))
         <x-header />
     @endif
-    <main>
-        {{ $slot }}
-    </main>
-    <x-footer />
+    {{ $slot }}
+    @if (! request()->routeIs('login', 'register'))
+        <x-footer />
+    @endif
 </body>
 
 </html>

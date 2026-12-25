@@ -1,0 +1,518 @@
+# Le Carnet — journal de projet et contexte IA
+
+Dernière mise à jour : 25 décembre 2026
+
+Ce fichier est le journal de référence du projet. Toute décision importante, toute modification fonctionnelle, toute modification visuelle et toute validation devront y être ajoutées après chaque mise à jour.
+
+## 1. Destination de ce document
+
+- Rendre le projet reprenable par une autre IA ou un autre développeur.
+- Conserver les décisions déjà prises.
+- Éviter de reconstruire une identité ou une stratégie contradictoire.
+- Distinguer strictement ce qui est construit, ce qui reste à construire et ce qui appartient aux phases futures.
+- Servir de journal de contexte et de journal de modifications.
+
+## 2. Règle obligatoire pour les prochaines mises à jour
+
+Pour toute nouvelle fonctionnalité, correction ou modification visuelle :
+
+1. Lire ce document avant d'agir.
+2. Respecter la vision produit et les limites de la phase actuelle.
+3. Ajouter une entrée datée dans la section « Historique chronologique ».
+4. Mettre à jour les sections concernées : état actuel, architecture, routes, fichiers modifiés, charte graphique, tests ou prochaines étapes.
+5. Ne pas supprimer l'historique précédent.
+6. Ajouter les validations réellement exécutées : commandes, résultats, limites et échecs connus.
+7. Utiliser des résultats vérifiés plutôt que des affirmations non testées.
+
+Une bonne entrée contient :
+
+- Date
+- Objectif
+- Décisions
+- Fichiers modifiés
+- Comportements ajoutés ou corrigés
+- Vérifications
+- Points encore ouverts
+
+## 3. Vision produit
+
+Le Carnet est une plateforme de confiance professionnelle pensée pour Douala puis pour l'Afrique francophone.
+
+Positionnement actuel :
+
+« Trouve un prestataire de confiance, recommandé par quelqu'un. »
+
+La différence essentielle avec LinkedIn, les annuaires et les groupes sociaux est la recommandation responsable :
+
+- Le recommandeur doit avoir un compte avec son numéro vérifié.
+- Son nom reste visible sur la recommandation.
+- Après le travail, le client confirme que le travail a été bien fait ou non.
+- Les bonnes recommandations améliorent la réputation du recommandeur.
+- Les mauvaises recommandations dégradent cette réputation.
+
+La recommandation engage une personne réelle et identifiable, comme dans la vraie vie.
+
+## 4. Phase active
+
+### Phase 1 — Prestataires de confiance à Douala
+
+Zones de lancement uniquement :
+
+- Makepe
+- Bonamoussadi
+- Akwa
+- Bonapriso
+- Bonanjo
+
+Catégories uniquement :
+
+1. Plomberie
+2. Électricité
+3. Climatisation et réfrigération
+4. Coiffure et esthétique
+5. Photo et vidéo événementiel
+6. Services tech : sites web, maintenance PC ou téléphone, réseaux ou Wi-Fi, caméras, graphisme et community management
+
+Objectifs :
+
+- 100 prestataires vérifiés
+- 70 prestataires trouvés sur le terrain
+- 30 profils tech
+- Promotion locale avec mise en avant dans les quartiers
+
+### Écrans MVP de la phase 1
+
+- Recherche : métier et quartier
+- Liste : triée par recommandation et proximité
+- Profil prestataire
+- Recommander quelqu'un
+
+Parcours client :
+
+- Chercher
+- Voir les preuves de recommandation
+- Contacter le professionnel par appel ou WhatsApp
+- Confirmer le travail après réalisation
+
+## 5. Hors périmètre tant que la phase 1 n'est pas validée
+
+Ne pas construire maintenant :
+
+- Fil d'actualité ou système de posts comme objectif principal
+- Offres d'emploi
+- Candidatures
+- CV ou parcours académique
+- Certifications comme contenu central
+- Messagerie interne
+- Application mobile native
+- Extension à toutes les villes
+- Score global avancé
+- Recrutement et entreprises
+- Bouton Recommander sur les offres d'emploi
+
+Ces fonctions correspondent aux phases 2 ou 3.
+
+## 6. Contraintes fortes
+
+- Mobile d'abord.
+- Connexion faible : peu de poids, pas de dépendances lourdes inutiles.
+- Inscription par numéro de téléphone dans la vision finale.
+- WhatsApp au centre pour l'échange et le partage.
+- Mobile Money à privilégier pour les paiements futurs.
+- Français simple et compréhensible.
+- Design premium, éditorial et local.
+- Pas de dégradé violet générique.
+- Pas de template IA reconnaissable.
+- Pas de données de traction inventées.
+- Pas d'emoji dans les interfaces.
+- Tous les contenus de démonstration doivent être clairement identifiés comme illustratifs.
+
+## 7. Architecture technique actuelle
+
+### Dépôt
+
+- Frontend Next.js dans `frontend/`
+- Backend Laravel dans `backend/`
+- Orchestration Docker à la racine
+- Dépôt Git : YOBSKOLER/my-blog
+- OS de travail principal : Windows
+
+### Frontend Next.js
+
+- Next.js 16.5.3
+- React 19.3.1
+- Tailwind CSS 4.3.3
+- TypeScript strict
+- Page publique principale dans `frontend/app/page.tsx`
+- Styles globaux dans `frontend/app/globals.css`
+- Métadonnées dans `frontend/app/layout.tsx`
+
+La landing Next.js utilise principalement du CSS global. L'ancien contenu de blog démarrage Next.js a été remplacé.
+
+Les liens d'inscription et de connexion dérivent de `NEXT_PUBLIC_API_URL`, avec `http://localhost:8000/api` puis retrait du suffixe `/api` pour construire les routes backend.
+
+### Backend Laravel
+
+- Laravel avec Blade
+- Vite pour les assets
+- Authentification classique
+- Google et Apple via Socialite
+- SQLite ou autre base selon la configuration locale
+- Pages légales séparées
+
+## 8. Routes backend actuelles
+
+### Authentification
+
+- `GET /register` : formulaire d'inscription
+- `POST /register` : création du compte
+- `GET /login` : formulaire de connexion
+- `POST /login` : connexion
+- `POST /logout` : déconnexion
+- `GET|POST /auth/{provider}/redirect` : redirection vers Google ou Apple
+- `GET|POST /auth/{provider}/callback` : retour Google ou Apple
+
+### Contenu et pages
+
+- `/` : liste des articles
+- `/posts/create`
+- `/posts`
+- `/posts/{post}`
+- `/posts/{post}/edit`
+- `PATCH /posts/{post}`
+- `/delete-post/{post}`
+- `/a-propos`
+- `/legal/{document}`
+
+Documents légaux autorisés :
+
+- `confidentialite`
+- `conditions-generales`
+- `conditions-pages`
+- `cookies`
+- `copyright`
+
+## 9. Landing page Next.js
+
+La page d'accueil vend la promesse proprement liée à la phase 1 :
+
+- « Le bon pro. La bonne recommandation. »
+- Douala comme zone de lancement
+- Recommandation nominative
+- Quartiers pilotes
+- Métiers pilotes
+- Parcours simple en trois étapes
+
+Éléments visuels ajoutés :
+
+- Illustration de réseau éditoriale animée
+- Pile de cartes empilées
+- Agrandissement au survol
+- Agrandissement au focus clavier
+- Exemples strictement illustratifs
+- Gestion de `prefers-reduced-motion`
+- Responsive mobile
+- Aucun emoji
+
+Sections principales :
+
+- Hero
+- Périmètre du lancement
+- Problème du bouche-à-oreille
+- Principe de recommandation
+- Parcours en trois étapes
+- Liste des métiers
+- Carte des quartiers
+- Appel à l'action
+- Footer backend existant hors périmètre Next
+
+## 10. Pages d'authentification
+
+Les pages Blade de connexion et d'inscription ont été mises à jour.
+
+Décisions :
+
+- Aucun header sur `/login` et `/register`.
+- Aucun footer sur `/login` et `/register`.
+- Mise en page desktop en deux colonnes.
+- Colonne éditoriale olive avec le nom du produit.
+- Colonne formulaire sur fond papier.
+- Options Google et Apple visibles.
+- Séparateur « ou avec votre adresse e-mail ».
+- Bouton principal terracotta.
+- Champs avec états de focus et d'erreur.
+- Inscription avec nom, email, mot de passe et confirmation.
+- Connexion avec email, mot de passe et « Se souvenir de moi ».
+- Liens vers les conditions générales et la confidentialité sur l'inscription.
+- Navigation claire entre les deux formulaires.
+- Responsive mobile : la colonne de marque devient une bannière compacte.
+
+Fichiers :
+
+- `backend/resources/views/auth/login.blade.php`
+- `backend/resources/views/auth/register.blade.php`
+- `backend/resources/views/components/layout.blade.php`
+- `backend/resources/views/components/auth/social-providers.blade.php`
+- `backend/resources/css/app.css`
+
+## 11. Identité visuelle
+
+### Nom
+
+- Nom de marque : Le Carnet
+- Dans le logo : « LE CARNET »
+- Dans les textes : « Le Carnet »
+
+### Typographie
+
+- Titres et logo : serif éditorial
+- Précision fournie : Cormorant Garamond SemiBold 600 pour le monogramme et le nom du lockup, convertis en tracés
+- Interface : sans-serif lisible
+- Frontend Next : Georgia, Times New Roman pour les titres ; Arial ou sans-serif système pour l'interface
+- Backend : Instrument Sans sur la CSS chargée, avec Georgia pour les titres
+
+### Palette
+
+| Rôle | Couleur | Hex |
+|---|---|---|
+| Fond principal 60 % | Papier | `#F5F3ED` |
+| Surface 30 % | Crème | `#FFFEFA` |
+| Texte secondaire 30 % | Charbon | `#20211F` |
+| Accent principal 10 % | Terracotta | `#C44F38` |
+| Accent secondaire | Olive | `#55705A` |
+| Erreur / accent sombre | Terracotta foncé | `#A83C2A` |
+| Texte secondaire | Gris chaud | `#65665F` |
+
+Règles :
+
+- Le papier reste la couleur dominante.
+- Le terracotta sert aux accents : point du logo, boutons principaux, actions fortes.
+- Pas de grandes surfaces terracotta.
+- Pas de dégradé.
+- L'olive sert au réseau, aux informations de confiance et aux éléments secondaires.
+- Les contrastes doivent rester vérifiés sur les boutons, champs et textes.
+
+## 12. Charte du logo
+
+Direction retenue : monogramme « c. » avec deux filets olive, lockup horizontal.
+
+- Le « c » est une lettre minuscule, lisible et distinctive.
+- Le point terracotta reste petit et séparé.
+- Les filets évoquent les lignes d'un carnet.
+- Le mot complet « LE CARNET » est conservé dans le lockup.
+- Les anciens logos `logo-carnet-*` ne sont plus les variantes principales.
+
+Variantes :
+
+- `le-carnet-lockup.svg`
+- `le-carnet-lockup-mono.svg`
+- `le-carnet-lockup-inverse.svg`
+- `le-carnet-monogram.svg`
+- `le-carnet-monogram-mono.svg`
+- `le-carnet-monogram-compact.svg`
+
+Emplacements :
+
+- Lockup couleur : en-tête, accueil, documents
+- Monogramme couleur : avatars, petites zones
+- Monogramme compact : favicon
+- Variante inversée : fond sombre uniquement
+- Variante monochrome : impression ou contraintes techniques
+
+Référence détaillée :
+
+- `backend/GUIDE-LOGO.md`
+- `backend/public/MISES-A-JOUR.md`
+
+## 13. Footer actuel
+
+Un footer LinkedIn-like a été demandé puis revu comme une structure plus ingénierie : moins de colonnes marketing, plus de liens légaux simples.
+
+Les liens légaux actuels sont :
+
+- Politique de confidentialité
+- Conditions générales d'utilisation
+- Conditions des pages
+- Politique relative aux cookies
+- Politique de copyright
+
+Le footer classique ne doit pas apparaître sur `/login` et `/register`.
+
+## 14. Historique chronologique
+
+### 25 décembre 2026 — Entretiens de cadrage et vision
+
+- Recadrage du projet : d'un blog personnel vers un carnet de relations professionnelles.
+- Définition de la vision long terme pour Douala puis l'Afrique francophone.
+- Stratégie en phases adoptée.
+- Phase 1 limitée à cinq quartiers et six catégories.
+- Décision de ne pas construire les offres d'emploi, CV, messagerie interne ou application native maintenant.
+
+### 25 décembre 2026 — Audit graphique initial
+
+- Analyse de la typographie et des couleurs existantes.
+- Adoption d'une règle 60 / 30 / 10.
+- 60 % : papier `#F5F3ED`
+- 30 % : crème et charbon
+- 10 % : terracotta `#C44F38`
+- Olive introduite comme accent secondaire.
+- Objectif : contraste plus fort, identité éditoriale premium, cohérence.
+
+### 25 décembre 2026 — Création et amélioration du logo
+
+- Plusieurs pistes de monogramme explorées.
+- Direction « ligne réglée » retenue.
+- Le monogramme « c. » final est accompagné de filets évoquant un carnet.
+- Le point est terracotta.
+- Le nom « LE CARNET » a été conservé dans le lockup.
+- Génération des variantes couleur, monochrome, inversée et compact.
+- Augmentation de lisibilité du « c » pour l'en-tête.
+- Création du guide détaillé du logo.
+
+### 25 décembre 2026 — Adaptation du header
+
+- Header simplifié autour du lockup.
+- Navigation éditoriale limitée au contenu utile.
+- Décision de garder un header simple pour un produit de réseau professionnel local.
+
+### 25 décembre 2026 — Création du footer
+
+- Mise en place des liens légaux du produit.
+- Refus d'une liste LinkedIn trop dense.
+- Liens de confidentialité, conditions générales, conditions des pages, cookies et copyright privilégiés.
+- Routes Laravel pour les pages légales.
+
+### 25 décembre 2026 — Création de la landing Next.js
+
+Fichiers principaux :
+
+- `frontend/app/page.tsx`
+- `frontend/app/globals.css`
+- `frontend/app/layout.tsx`
+
+Décisions :
+
+- Remplacement de la page Next.js de démarrage.
+- Contenu centré sur Douala, la recommandation nominative et les prestataires de confiance.
+- Ajout d'une illustration de réseau.
+- Ajout d'une pile de cartes empilées.
+- Effet scale au survol et au focus.
+- Réduction du mouvement pour `prefers-reduced-motion`.
+- Suppression des emojis.
+- Remplacement du caractère `✓` restant par une icône SVG.
+
+Vérifications :
+
+- `npm run build` réussi.
+- `npm run lint` réussi.
+- Contrôle Playwright sur desktop et mobile.
+- Contrôle du survol, du focus et du responsive.
+- Correction du débordement horizontal.
+- Les huit images de référence n'étaient pas présentes dans le projet.
+
+### 25 décembre 2026 — Création des pages d'authentification
+
+Fichiers modifiés :
+
+- `backend/resources/views/auth/login.blade.php`
+- `backend/resources/views/auth/register.blade.php`
+- `backend/resources/views/components/layout.blade.php`
+
+Décisions :
+
+- Header supprimé sur la connexion et l'inscription.
+- Footer supprimé sur la connexion et l'inscription.
+- Mise en page deux colonnes avec colonne de marque olive.
+- Ajout de Google et Apple.
+- Bouton principal terracotta.
+- Champs email, mot de passe, nom et confirmation.
+- Amélioration de la hiérarchie mobile.
+- Correction de la hauteur de la colonne responsive.
+
+Validation :
+
+- 5 tests SocialAuthenticationTest réussis.
+- 35 assertions réussies.
+- Compilation Blade réussie avec `php artisan view:cache`.
+- Vérification desktop et mobile : aucun débordement horizontal détecté sur la vue testée.
+- Aucun header ni footer détecté sur `/login` et `/register`.
+- Vérification avec Vite démarré.
+
+## 15. État actuel du dépôt
+
+Fichiers UI importants :
+
+- `frontend/app/page.tsx`
+- `frontend/app/globals.css`
+- `frontend/app/layout.tsx`
+- `backend/resources/views/auth/login.blade.php`
+- `backend/resources/views/auth/register.blade.php`
+- `backend/resources/views/components/layout.blade.php`
+- `backend/resources/views/components/footer.blade.php`
+- `backend/resources/views/components/header.blade.php`
+- `backend/resources/views/components/auth/social-providers.blade.php`
+- `backend/resources/views/about.blade.php`
+- `backend/resources/views/legal/show.blade.php`
+
+Fichiers de logo :
+
+- `backend/public/le-carnet-lockup.svg`
+- `backend/public/le-carnet-lockup-mono.svg`
+- `backend/public/le-carnet-lockup-inverse.svg`
+- `backend/public/le-carnet-monogram.svg`
+- `backend/public/le-carnet-monogram-mono.svg`
+- `backend/public/le-carnet-monogram-compact.svg`
+- `backend/GUIDE-LOGO.md`
+- `backend/public/MISES-A-JOUR.md`
+
+## 16. Points ouverts
+
+- La recherche métier/quartier n'est pas encore une vraie fonctionnalité dans la phase 1.
+- Les profils prestataires ne sont pas encore gérés.
+- La recommandation responsable n'est pas encore un flux complet.
+- L'inscription reste basée sur email/mot de passe côté Laravel ; la vision finale prévoit aussi le numéro vérifié.
+- Le parcours WhatsApp n'est pas encore implémenté.
+- Mobile Money n'est pas encore intégré.
+- Les pages légales existent, mais leur contenu doit être vérifié juridiquement.
+- Les données visibles restent des exemples illustratifs ou du contenu de développement.
+- Vérifier les vrais actifs logo dans les composants d'authentification : certaines pages avaient auparavant utilisé une variante inversée dont le fichier ne correspond pas exactement à un fond olive.
+- Vérifier les erreurs de validation sur tous les formulaires avec des soumissions réelles.
+- Vérifier les callbacks Google et Apple avec de vraies configurations.
+
+## 17. Prochaines étapes recommandées
+
+1. Construire la recherche métier/quartier.
+2. Construire la liste des prestataires.
+3. Construire le profil prestataire.
+4. Construire le flux de recommandation avec nom engagé.
+5. Ajouter la confirmation du travail.
+6. Ajouter appel et WhatsApp.
+7. Garder toutes les fonctionnalités hors du périmètre MVP exclues.
+8. Mettre ce journal à jour après chaque étape.
+
+## 18. Commandes utiles
+
+Frontend Next.js :
+
+```powershell
+cd frontend
+npm run dev
+npm run lint
+npm run build
+```
+
+Backend Laravel :
+
+```powershell
+cd backend
+php artisan serve --host=127.0.0.1 --port=8000
+npm run dev
+php artisan test --filter=SocialAuthenticationTest
+php artisan view:cache
+```
+
+Docker :
+
+```powershell
+docker compose up
+```
