@@ -13,16 +13,10 @@
                 <a href="{{ route('posts.create') }}" class="text-link"
                     style="color: var(--muted); white-space: nowrap;">Écrire un article <span
                         aria-hidden="true">↗</span></a>
-                <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
-                    @csrf
-                    <button type="submit" class="text-link"
-                        style="border: 0; padding: 0; background: transparent; cursor: pointer; color: var(--muted); white-space: nowrap;">Se
-                        déconnecter</button>
-                </form>
             @else
-                <a href="{{ route('login') }}" class="text-link"
+                <a href="{{ rtrim(env('FRONTEND_URL', 'http://localhost:3000'), '/') }}/login" class="text-link"
                     style="color: var(--muted); white-space: nowrap;">Se connecter</a>
-                <a href="{{ route('register') }}" class="button button-primary"
+                <a href="{{ rtrim(env('FRONTEND_URL', 'http://localhost:3000'), '/') }}/register" class="button button-primary"
                     style="min-height: 42px; padding-inline: 18px; background: var(--coral); color: #FFFEFA; border-radius: 4px; box-shadow: 0 8px 20px rgb(196 79 56 / 12%); white-space: nowrap;">
                     S'inscrire
                 </a>

@@ -13,19 +13,25 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\InvalidStateException;
+use SocialiteProviders\Apple\Provider as AppleProvider;
 
 class SocialAuthController extends Controller
 {
     public function redirect(string $provider): RedirectResponse
     {
         if (! $this->isConfigured($provider)) {
-            return back()->withErrors([
-                'social' => 'Ce mode de connexion n’est pas encore configuré.',
-            ]);
+            $frontendUrl = rtrim((string) env('FRONTEND_URL', 'http://localhost:3000'), '/');
+
+            return redirect()->away(
+                $frontendUrl.'/login?error='.rawurlencode('Ce mode de connexion n’est pas encore configuré.')
+            );
         }
 
         if ($provider === 'apple') {
-            return Socialite::driver('apple')
+            /** @var AppleProvider $appleProvider */
+            $appleProvider = Socialite::driver('apple');
+
+            return $appleProvider
                 ->stateless()
                 ->cookieNonce()
                 ->redirect();
@@ -45,9 +51,13 @@ class SocialAuthController extends Controller
         }
 
         try {
-            $socialUser = $provider === 'apple'
-                ? Socialite::driver('apple')->stateless()->cookieNonce()->user()
-                : Socialite::driver('google')->user();
+            if ($provider === 'apple') {
+                /** @var AppleProvider $appleProvider */
+                $appleProvider = Socialite::driver('apple');
+                $socialUser = $appleProvider->stateless()->cookieNonce()->user();
+            } else {
+                $socialUser = Socialite::driver('google')->user();
+            }
         } catch (InvalidStateException) {
             return $this->loginError('La demande de connexion a expiré. Veuillez réessayer.');
         }
@@ -58,8 +68,15 @@ class SocialAuthController extends Controller
             return $this->loginError('Le fournisseur n’a pas renvoyé un identifiant valide.');
         }
 
-        $rawUser = $socialUser->getRaw();
-        $verifiedClaim = $rawUser['email_verified'] ?? $rawUser['verified_email'] ?? false;
+        $rawUser = [];
+
+        if (method_exists($socialUser, 'getRaw')) {
+            $rawUser = (array) call_user_func([$socialUser, 'getRaw']);
+        } elseif (method_exists($socialUser, 'getOriginal')) {
+            $rawUser = (array) call_user_func([$socialUser, 'getOriginal']);
+        }
+
+        $verifiedClaim = $rawUser['email_verified'] ?? $rawUser['verified_email'] ?? ($provider === 'apple');
         $emailIsVerified = filter_var($verifiedClaim, FILTER_VALIDATE_BOOLEAN);
         $email = Str::lower(trim((string) $socialUser->getEmail()));
 
@@ -110,14 +127,16 @@ class SocialAuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('posts'));
+        $frontendUrl = rtrim((string) env('FRONTEND_URL', 'http://localhost:3000'), '/');
+
+        return redirect()->away($frontendUrl);
     }
 
     private function isConfigured(string $provider): bool
     {
         $configuration = config("services.{$provider}");
 
-        if (! is_array($configuration) || blank($configuration['client_id'] ?? null) || blank($configuration['redirect'] ?? null)) {
+        if (! \is_array($configuration) || blank($configuration['client_id'] ?? null) || blank($configuration['redirect'] ?? null)) {
             return false;
         }
 
@@ -126,15 +145,15 @@ class SocialAuthController extends Controller
         }
 
         return filled($configuration['client_secret'] ?? null)
-            || (
-                filled($configuration['team_id'] ?? null)
-                && filled($configuration['key_id'] ?? null)
-                && filled($configuration['private_key'] ?? null)
-            );
+            || filled($configuration['team_id'] ?? null)
+            && filled($configuration['key_id'] ?? null)
+            && filled($configuration['private_key'] ?? null);
     }
 
     private function loginError(string $message): RedirectResponse
     {
-        return redirect()->route('login')->withErrors(['social' => $message]);
+        $frontendUrl = rtrim((string) env('FRONTEND_URL', 'http://localhost:3000'), '/');
+
+        return redirect()->away($frontendUrl.'/login?error='.rawurlencode($message));
     }
 }

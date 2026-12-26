@@ -13,14 +13,6 @@
                     <a href="{{ route('posts.create') }}">Écrire un article</a>
                 </div>
 
-                <div class="footer-link-group">
-                    <h2>Confidentialité et conditions</h2>
-                    <a href="{{ route('legal.show', 'confidentialite') }}">Politique de confidentialité</a>
-                    <a href="{{ route('legal.show', 'conditions-generales') }}">Conditions générales d’utilisation</a>
-                    <a href="{{ route('legal.show', 'conditions-pages') }}">Conditions des pages</a>
-                    <a href="{{ route('legal.show', 'cookies') }}">Politique relative aux cookies</a>
-                    <a href="{{ route('legal.show', 'copyright') }}">Politique de copyright</a>
-                </div>
             </nav>
         </div>
 

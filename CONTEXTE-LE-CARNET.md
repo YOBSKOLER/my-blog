@@ -182,15 +182,15 @@ Les liens d'inscription et de connexion dérivent de `NEXT_PUBLIC_API_URL`, avec
 - `PATCH /posts/{post}`
 - `/delete-post/{post}`
 - `/a-propos`
-- `/legal/{document}`
+- `/login`
+- `/register`
+- `/legal/confidentialite`
+- `/legal/conditions-generales`
+- `/legal/conditions-pages`
+- `/legal/cookies`
+- `/legal/copyright`
 
-Documents légaux autorisés :
-
-- `confidentialite`
-- `conditions-generales`
-- `conditions-pages`
-- `cookies`
-- `copyright`
+Ces pages sont rendues par Next.js. Laravel ne possède plus de routes ou de vues Blade pour les documents juridiques.
 
 ## 9. Landing page Next.js
 
@@ -381,7 +381,8 @@ Le footer classique ne doit pas apparaître sur `/login` et `/register`.
 - Mise en place des liens légaux du produit.
 - Refus d'une liste LinkedIn trop dense.
 - Liens de confidentialité, conditions générales, conditions des pages, cookies et copyright privilégiés.
-- Routes Laravel pour les pages légales.
+- Migration des pages juridiques vers Next.js.
+- Conserver Laravel pour les API et la logique métier.
 
 ### 25 décembre 2026 — Création de la landing Next.js
 
@@ -390,6 +391,12 @@ Fichiers principaux :
 - `frontend/app/page.tsx`
 - `frontend/app/globals.css`
 - `frontend/app/layout.tsx`
+- `frontend/app/login/page.tsx`
+- `frontend/app/register/page.tsx`
+- `frontend/app/legal/[slug]/page.tsx`
+- `frontend/components/SiteHeader.tsx`
+- `frontend/components/SiteFooter.tsx`
+- `frontend/components/legalDocuments.ts`
 
 Décisions :
 
@@ -453,7 +460,6 @@ Fichiers UI importants :
 - `backend/resources/views/components/header.blade.php`
 - `backend/resources/views/components/auth/social-providers.blade.php`
 - `backend/resources/views/about.blade.php`
-- `backend/resources/views/legal/show.blade.php`
 
 Fichiers de logo :
 

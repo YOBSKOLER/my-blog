@@ -14,20 +14,6 @@ class SocialAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_authentication_forms_show_google_and_apple_options(): void
-    {
-        $this->get(route('login'))
-            ->assertOk()
-            ->assertSee('Continuer avec Google')
-            ->assertSee('Continuer avec Apple')
-            ->assertSee('ou avec votre adresse e-mail');
-
-        $this->get(route('register'))
-            ->assertOk()
-            ->assertSee('Continuer avec Google')
-            ->assertSee('Continuer avec Apple');
-    }
-
     public function test_google_callback_creates_a_verified_social_account_and_signs_in(): void
     {
         $this->configureGoogle();
@@ -39,7 +25,7 @@ class SocialAuthenticationTest extends TestCase
         ]);
 
         $this->get(route('auth.social.callback', ['provider' => 'google']))
-            ->assertRedirect(route('posts'));
+            ->assertRedirect('http://localhost:3000');
 
         $this->assertAuthenticated();
 
@@ -65,7 +51,7 @@ class SocialAuthenticationTest extends TestCase
         ]);
 
         $this->get(route('auth.social.callback', ['provider' => 'google']))
-            ->assertRedirect(route('posts'));
+            ->assertRedirect('http://localhost:3000');
 
         $this->assertAuthenticatedAs($user);
 
@@ -87,8 +73,7 @@ class SocialAuthenticationTest extends TestCase
         ]);
 
         $this->get(route('auth.social.callback', ['provider' => 'google']))
-            ->assertRedirect(route('login'))
-            ->assertSessionHasErrors('social');
+            ->assertRedirectContains('http://localhost:3000/login?error=');
 
         $this->assertGuest();
         $this->assertDatabaseCount('users', 0);
@@ -99,10 +84,8 @@ class SocialAuthenticationTest extends TestCase
     {
         config(['services.google.client_id' => null, 'services.google.client_secret' => null]);
 
-        $this->from(route('register'))
-            ->get(route('auth.social.redirect', ['provider' => 'google']))
-            ->assertRedirect(route('register'))
-            ->assertSessionHasErrors('social');
+        $this->get(route('auth.social.redirect', ['provider' => 'google']))
+            ->assertRedirectContains('http://localhost:3000/login?error=');
     }
 
     private function configureGoogle(): void

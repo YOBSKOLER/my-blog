@@ -1,8 +1,3 @@
-const backendUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api").replace(
-  /\/api\/?$/,
-  "",
-);
-
 const launchServices = [
   {
     number: "01",
@@ -45,27 +40,6 @@ const pilotNeighborhoods = [
   "Bonanjo",
 ];
 
-function BrandMark() {
-  return (
-    <span className="brand-lockup" aria-label="Le Carnet">
-      <svg className="brand-symbol" viewBox="0 0 74 78" aria-hidden="true">
-        <text
-          x="4"
-          y="56"
-          fill="currentColor"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontSize="66"
-        >
-          c
-        </text>
-        <circle cx="53" cy="49" r="3.3" fill="var(--coral)" />
-        <path d="M7 64h50M7 69h41" fill="none" stroke="var(--olive)" strokeWidth="1.3" />
-      </svg>
-      <span className="brand-name">Le Carnet</span>
-    </span>
-  );
-}
-
 function NetworkArtwork() {
   return (
     <svg
@@ -95,27 +69,6 @@ function NetworkArtwork() {
 export default function Home() {
   return (
     <main>
-      <header className="site-header">
-        <div className="header-inner">
-          <a className="brand-link" href="#accueil" aria-label="Le Carnet, accueil">
-            <BrandMark />
-          </a>
-          <nav className="main-nav" aria-label="Navigation principale">
-            <a href="#principe">Le principe</a>
-            <a href="#metiers">Métiers</a>
-            <a href="#quartiers">Quartiers</a>
-          </nav>
-          <div className="header-actions">
-            <a className="header-login" href={`${backendUrl}/login`}>
-              Se connecter
-            </a>
-            <a className="button button-small" href={`${backendUrl}/register`}>
-              Rejoindre Le Carnet
-            </a>
-          </div>
-        </div>
-      </header>
-
       <section className="hero section-shell" id="accueil">
         <div className="hero-copy">
           <p className="eyebrow">
@@ -420,22 +373,12 @@ export default function Home() {
               votre quartier.
             </p>
           </div>
-          <a className="button button-light" href={`${backendUrl}/register`}>
+          <a className="button button-light" href="/register">
             Rejoindre Le Carnet
             <span className="button-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
       </section>
-
-      <footer className="site-footer">
-        <div className="section-shell footer-inner">
-          <a className="brand-link" href="#accueil" aria-label="Le Carnet, retour en haut">
-            <BrandMark />
-          </a>
-          <p>À Douala, les bonnes relations font les bonnes adresses.</p>
-          <span className="footer-copyright">Le Carnet · Cameroun</span>
-        </div>
-      </footer>
     </main>
   );
 }
