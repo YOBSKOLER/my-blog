@@ -25,3 +25,4 @@ php artisan serve
 ```
 
 Voir `CONTEXTE-LE-CARNET.md` pour les décisions produit et les conventions du projet.
+L’index des documents est dans [`docs/README.md`](docs/README.md).
