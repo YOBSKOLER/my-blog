@@ -13,15 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->validateCsrfTokens(except: [
-            'auth/apple/callback',
-            'api/auth/login',
-            'api/auth/register',
-            'api/auth/logout',
-            'api/v1/auth/login',
-            'api/v1/auth/register',
-            'api/v1/auth/logout',
-        ]);
+        $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
