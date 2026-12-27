@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Trouvez à Douala un professionnel recommandé dans votre quartier. Le Carnet rend visibles les bonnes adresses et les personnes qui les recommandent.",
   icons: {
-    icon: "/le-carnet-monogram-compact.svg",
+    icon: "/logo-carnet-seal.svg",
     apple: "/exports/le-carnet-monogram-1024.png",
   },
 };
@@ -21,3 +21,4 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+
