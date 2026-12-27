@@ -44,4 +44,4 @@
 
 ## Versionnement et documentation
 
-Les endpoints `/api/v1` listés dans les documents sont la cible, pas tous des routes déjà implémentées. Maintenir le contrat OpenAPI ou une documentation équivalente à partir du code et tester les formes de réponses.
+Les nouvelles routes sont versionnées sous `/api/v1`; l’authentification expose actuellement `/api/v1/auth/*`. Les anciennes routes `/api/auth/*` restent des alias de compatibilité. Les autres endpoints `/api/v1` décrits dans les documents sont des cibles, pas des routes déjà implémentées. Maintenir le contrat OpenAPI ou une documentation équivalente à partir du code et tester les formes de réponses.

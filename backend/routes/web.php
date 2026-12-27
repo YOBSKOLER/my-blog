@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Auth\SocialAuthController;
-use App\Http\Controllers\PostController;
+use App\Http\Controllers\Web\Auth\SocialAuthController;
+use App\Http\Controllers\Web\Posts\PostController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect'])

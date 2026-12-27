@@ -171,27 +171,34 @@ Ces fonctions correspondent aux phases ultérieures. Leur conception peut être 
 - React 19.3.1
 - Tailwind CSS 4.3.3
 - TypeScript strict
-- Page publique principale dans `frontend/app/page.tsx`
-- Styles globaux dans `frontend/app/globals.css`
-- Métadonnées dans `frontend/app/layout.tsx`
+- App Router dans `frontend/src/app/`, avec groupes `(marketing)` et `(auth)`
+- Composants partagés dans `frontend/src/components/`
+- Code produit organisé sous `frontend/src/features/`
+- Configuration de l'API et du backend dans `frontend/src/lib/api/config.ts`
+- Styles globaux et métadonnées dans `frontend/src/app/`
 
 La landing Next.js utilise principalement du CSS global. L'ancien contenu de blog démarrage Next.js a été remplacé.
 
-Les écrans d'inscription et de connexion sont rendus par Next.js. Les requêtes de formulaire passent par les endpoints Laravel `/api/auth/*`. Les pages juridiques sont également rendues par Next.js.
+Les écrans d'inscription et de connexion sont rendus par Next.js. Les requêtes de formulaire passent par l'API versionnée Laravel `/api/v1/auth/*`; les anciens chemins `/api/auth/*` restent compatibles. Les pages juridiques sont également rendues par Next.js.
 
 ### Backend Laravel
 
-- Laravel avec Blade
+- Laravel avec API versionnée et quelques routes/vues Blade historiques pour les articles
 - Vite pour les assets
-- API et logique métier Laravel; les interfaces migrées sont rendues par Next.js
+- API et logique métier Laravel; les interfaces produit migrées sont rendues par Next.js
 - Google et Apple via Socialite
 - SQLite est utilisé localement; Docker déclare MySQL. PostgreSQL est une cible proposée, pas encore configurée.
-- Pages légales séparées
+- Les callbacks OAuth restent des routes web Laravel
+- Les anciennes routes d'articles Blade sont conservées; leur migration/retrait nécessite une décision explicite
 
 ## 9. Routes backend actuelles
 
 ### Authentification
 
+- `POST /api/v1/auth/register` : API versionnée d'inscription
+- `POST /api/v1/auth/login` : API versionnée de connexion
+- `POST /api/v1/auth/logout` : API versionnée de déconnexion
+- `GET /api/v1/auth/me` : session courante, versionnée
 - `POST /api/auth/register` : API d'inscription
 - `POST /api/auth/login` : API de connexion
 - `POST /api/auth/logout` : API de déconnexion
@@ -209,15 +216,10 @@ Les écrans d'inscription et de connexion sont rendus par Next.js. Les requêtes
 - `PATCH /posts/{post}`
 - `/delete-post/{post}`
 - `/a-propos`
-- `/legal/confidentialite`
-- `/legal/conditions-generales`
-- `/legal/conditions-pages`
-- `/legal/cookies`
-- `/legal/copyright`
 
-Ces pages sont rendues par Next.js. Laravel ne possède plus de routes ou de vues Blade pour les documents juridiques.
+Les routes d'articles et leurs vues Blade sont historiques et conservées dans Laravel. Les pages légales `/legal/{slug}`, la landing `/` et les formulaires `/login` et `/register` sont rendus dans l'application Next.js séparée; les routes Next.js n'apparaissent pas dans le registre des routes Laravel.
 
-Les URLs Next.js `/login` et `/register` rendent les formulaires d’authentification. Laravel conserve l’API et les callbacks OAuth.
+Laravel conserve l'API, les callbacks OAuth et les vues d'articles historiques.
 
 ## 10. Landing page Next.js
 
@@ -279,12 +281,15 @@ Décisions :
 
 Fichiers principaux :
 
-- `frontend/app/login/page.tsx`
-- `frontend/app/register/page.tsx`
-- `frontend/components/Chrome.tsx`
-- `frontend/app/globals.css`
-- `backend/app/Http/Controllers/Api/AuthController.php`
-- `backend/routes/api.php`
+- `frontend/src/app/(auth)/login/page.tsx`
+- `frontend/src/app/(auth)/register/page.tsx`
+- `frontend/src/app/(marketing)/layout.tsx`
+- `frontend/src/features/auth/components/`
+- `frontend/src/lib/api/config.ts`
+- `backend/app/Http/Controllers/Api/V1/Auth/AuthController.php`
+- `backend/app/Http/Requests/Api/V1/Auth/`
+- `backend/app/Http/Resources/Api/V1/Auth/UserResource.php`
+- `backend/routes/api/v1/auth.php`
 
 ## 12. Identité visuelle
 

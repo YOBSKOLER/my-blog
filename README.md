@@ -22,6 +22,17 @@ Le fil d'actualité, les connexions, les entreprises, la messagerie, l'emploi et
 
 Next.js est responsable des interfaces. Laravel reste responsable des API et des règles métier. Les détails des contrats et les écarts entre la cible documentée et l'implémentation sont consignés dans la documentation centrale.
 
+### Organisation des applications
+
+- `frontend/src/app/` — routes App Router; les groupes `(marketing)` et `(auth)` isolent les layouts sans modifier les URLs.
+- `frontend/src/components/` — composants partagés de marque et de mise en page.
+- `frontend/src/features/` — code organisé par fonctionnalité réellement livrée, actuellement l'authentification et les pages juridiques.
+- `frontend/src/lib/api/` — configuration centralisée de l'API versionnée et de l'origine backend.
+- `backend/app/Http/Controllers/Api/V1/`, `Requests/Api/V1/` et `Resources/Api/V1/` — contrat HTTP versionné.
+- `backend/app/Http/Controllers/Web/` — callbacks OAuth et routes Blade historiques conservées explicitement.
+
+Les fonctionnalités futures ne disposent pas de dossiers vides. L'authentification utilise `/api/v1/auth/*`; `/api/auth/*` demeure disponible comme alias rétrocompatible.
+
 ## État du produit
 
 La landing page, les formulaires de connexion et d'inscription ainsi que les pages juridiques sont rendus par Next.js. Laravel fournit les endpoints d'authentification et les intégrations OAuth.

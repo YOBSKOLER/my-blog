@@ -38,7 +38,7 @@ Les routes Next.js restent minces et composent des fonctionnalités réutilisabl
 - Ne jamais faire confiance à une permission déclarée par le client.
 - Documenter conservation, suppression, sauvegardes et procédure d’incident.
 
-## État réel du dépôt au 26 décembre 2026
+## État réel du dépôt au 27 décembre 2026
 
 Cette architecture est une cible, pas une déclaration que tous ses composants existent déjà :
 
@@ -46,7 +46,7 @@ Cette architecture est une cible, pas une déclaration que tous ses composants e
 - Le dépôt utilise Laravel 13 selon `backend/composer.json`; toute référence à Laravel 12 dans les notes initiales est informative et ne doit pas faire rétrograder le framework.
 - Le schéma/configuration courant utilise SQLite localement; `docker-compose.yml` déclare MySQL. PostgreSQL est la cible proposée dans les spécifications mais **n’est pas encore raccordé**. Choisir et configurer un moteur avant les migrations de domaine.
 - Sanctum est recommandé pour une authentification SPA par cookies, mais son installation et sa configuration ne sont pas attestées par les fichiers actuels. Ne pas prétendre qu’il est actif.
-- Le flux d’authentification actuel s’appuie sur des sessions Laravel et des endpoints sous `api/auth`; il doit être revu pour CSRF, origines, domaines de cookies et environnement de déploiement avant la production.
+- Le flux d’authentification actuel s’appuie sur des sessions Laravel. Les routes `/api/v1/auth/*` sont versionnées et les anciennes routes `/api/auth/*` restent disponibles comme alias; CSRF, origines, domaines de cookies et environnement de déploiement doivent encore être revus avant la production.
 - La messagerie, les offres d’emploi, la recherche avancée et le fil hybride restent des objectifs.
 
 ## Principes de déploiement

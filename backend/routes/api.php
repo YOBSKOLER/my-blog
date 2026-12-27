@@ -1,11 +1,9 @@
 <?php
 
-use App\Http\Controllers\Api\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('web')->prefix('auth')->group(function (): void {
-    Route::post('/register', [AuthController::class, 'register']);
-    Route::post('/login', [AuthController::class, 'login']);
-    Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/me', [AuthController::class, 'me']);
+Route::prefix('v1')->name('api.v1.')->group(function (): void {
+    Route::prefix('auth')->name('auth.')->middleware('web')->group(__DIR__.'/api/v1/auth.php');
 });
+
+Route::prefix('auth')->name('api.auth.')->middleware('web')->group(__DIR__.'/api/legacy/auth.php');

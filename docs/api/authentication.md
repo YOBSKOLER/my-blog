@@ -2,14 +2,21 @@
 
 ## État de l’implémentation
 
-Le dépôt contient actuellement des endpoints de session :
+Le frontend Next.js appelle les endpoints de session versionnés :
+
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/logout`
+- `GET /api/v1/auth/me`
+
+Les anciennes routes restent temporairement disponibles comme alias de compatibilité :
 
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
 - `GET /api/auth/me`
 
-Le flux social utilise les routes Laravel `/auth/{provider}/redirect` et `/auth/{provider}/callback`. Les écrans de connexion et d’inscription sont rendus par Next.js. Les API ci-dessus ne sont pas encore sous `/api/v1`; ne pas les présenter comme versionnées.
+Le flux social utilise les routes web Laravel `/auth/{provider}/redirect` et `/auth/{provider}/callback`. Les écrans de connexion et d’inscription sont rendus par Next.js. Les réponses de validation conservent les clés `message` et `errors`; les informations utilisateur publiques sont sérialisées par une Resource.
 
 ## Cible SPA
 
@@ -28,7 +35,7 @@ Ne pas désactiver CSRF globalement pour « faire fonctionner » les formulaires
 
 ## Contrats actuels
 
-Inscription : nom, email, mot de passe et confirmation. Connexion : email, mot de passe et option de mémorisation. Les erreurs de validation retournent `422` avec `message` et `errors`; les clients envoient des credentials de session.
+Inscription : nom, email, mot de passe et confirmation. Connexion : email, mot de passe et option de mémorisation. Les erreurs de validation retournent `422` avec `message` et `errors`; les clients envoient des credentials de session. Les endpoints utilisent des Form Requests versionnés et les données utilisateur sont renvoyées via `UserResource`.
 
 Le modèle d’authentification cible inclut plus tard des identifiants publics uniques et potentiellement téléphone vérifié. Cela requiert migrations, vérification et parcours de récupération; ne pas confondre vérification du numéro avec sa publication.
 

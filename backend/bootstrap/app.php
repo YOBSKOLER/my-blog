@@ -18,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'api/auth/login',
             'api/auth/register',
             'api/auth/logout',
+            'api/v1/auth/login',
+            'api/v1/auth/register',
+            'api/v1/auth/logout',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
