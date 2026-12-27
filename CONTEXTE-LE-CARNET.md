@@ -149,26 +149,25 @@ Ces fonctions correspondent aux phases 2 ou 3.
 
 La landing Next.js utilise principalement du CSS global. L'ancien contenu de blog démarrage Next.js a été remplacé.
 
-Les liens d'inscription et de connexion dérivent de `NEXT_PUBLIC_API_URL`, avec `http://localhost:8000/api` puis retrait du suffixe `/api` pour construire les routes backend.
+Les écrans d'inscription et de connexion sont rendus par Next.js. Les requêtes de formulaire passent par les endpoints Laravel `/api/auth/*`. Les pages juridiques sont également rendues par Next.js.
 
 ### Backend Laravel
 
 - Laravel avec Blade
 - Vite pour les assets
-- Authentification classique
+- API et logique métier Laravel; les interfaces migrées sont rendues par Next.js
 - Google et Apple via Socialite
-- SQLite ou autre base selon la configuration locale
+- SQLite est utilisé localement; Docker déclare MySQL. PostgreSQL est une cible proposée, pas encore configurée.
 - Pages légales séparées
 
 ## 8. Routes backend actuelles
 
 ### Authentification
 
-- `GET /register` : formulaire d'inscription
-- `POST /register` : création du compte
-- `GET /login` : formulaire de connexion
-- `POST /login` : connexion
-- `POST /logout` : déconnexion
+- `POST /api/auth/register` : API d'inscription
+- `POST /api/auth/login` : API de connexion
+- `POST /api/auth/logout` : API de déconnexion
+- `GET /api/auth/me` : session courante
 - `GET|POST /auth/{provider}/redirect` : redirection vers Google ou Apple
 - `GET|POST /auth/{provider}/callback` : retour Google ou Apple
 
@@ -182,8 +181,6 @@ Les liens d'inscription et de connexion dérivent de `NEXT_PUBLIC_API_URL`, avec
 - `PATCH /posts/{post}`
 - `/delete-post/{post}`
 - `/a-propos`
-- `/login`
-- `/register`
 - `/legal/confidentialite`
 - `/legal/conditions-generales`
 - `/legal/conditions-pages`
@@ -191,6 +188,8 @@ Les liens d'inscription et de connexion dérivent de `NEXT_PUBLIC_API_URL`, avec
 - `/legal/copyright`
 
 Ces pages sont rendues par Next.js. Laravel ne possède plus de routes ou de vues Blade pour les documents juridiques.
+
+Les URLs Next.js `/login` et `/register` rendent les formulaires d’authentification. Laravel conserve l’API et les callbacks OAuth.
 
 ## 9. Landing page Next.js
 
@@ -453,13 +452,14 @@ Fichiers UI importants :
 - `frontend/app/page.tsx`
 - `frontend/app/globals.css`
 - `frontend/app/layout.tsx`
-- `backend/resources/views/auth/login.blade.php`
-- `backend/resources/views/auth/register.blade.php`
+- `frontend/app/login/page.tsx`
+- `frontend/app/register/page.tsx`
+- `frontend/app/legal/[slug]/page.tsx`
+- `frontend/components/SiteHeader.tsx`
+- `frontend/components/SiteFooter.tsx`
 - `backend/resources/views/components/layout.blade.php`
 - `backend/resources/views/components/footer.blade.php`
 - `backend/resources/views/components/header.blade.php`
-- `backend/resources/views/components/auth/social-providers.blade.php`
-- `backend/resources/views/about.blade.php`
 
 Fichiers de logo :
 
@@ -471,6 +471,8 @@ Fichiers de logo :
 - `backend/public/le-carnet-monogram-compact.svg`
 - `backend/GUIDE-LOGO.md`
 - `backend/public/MISES-A-JOUR.md`
+
+La documentation centrale est indexée dans `docs/README.md`. Les spécifications produit et techniques y décrivent une cible; elles ne signifient pas que les fonctionnalités sont déjà implémentées.
 
 ## 16. Points ouverts
 
