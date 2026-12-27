@@ -3,7 +3,7 @@
 
     <main class="site-shell page-main">
         <article class="info-page">
-            <img class="about-logo" src="{{ asset('le-carnet-lockup.svg') }}" alt="Le Carnet" width="397" height="130">
+            <img class="about-logo" src="{{ rtrim(config('app.frontend_url'), '/') }}/le-carnet-lockup.svg" alt="Le Carnet" width="397" height="130">
             <p class="eyebrow">Le Carnet</p>
             <h1 class="display-title">Un espace pour les idées et les expériences.</h1>
             <p class="info-lead">Le Carnet est un projet personnel qui évolue vers un espace où chacun pourra partager son parcours, ses projets et ses réflexions, puis découvrir ceux des autres.</p>

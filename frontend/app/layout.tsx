@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Le Carnet — Le bon pro, recommandé par quelqu’un",
   description:
     "Trouvez à Douala un professionnel recommandé dans votre quartier. Le Carnet rend visibles les bonnes adresses et les personnes qui les recommandent.",
+  icons: {
+    icon: "/le-carnet-monogram-compact.svg",
+    apple: "/exports/le-carnet-monogram-1024.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

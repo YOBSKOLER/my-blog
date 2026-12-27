@@ -270,6 +270,7 @@ Décisions :
 - Séparateur « ou avec votre adresse e-mail ».
 - Bouton principal terracotta.
 - Champs avec états de focus et d'erreur.
+- Monogramme officiel couleur dans le bloc de marque.
 - Inscription avec nom, email, mot de passe et confirmation.
 - Connexion avec email, mot de passe et « Se souvenir de moi ».
 - Liens vers les conditions générales et la confidentialité sur l'inscription.
@@ -341,6 +342,8 @@ Variantes :
 - `le-carnet-monogram.svg`
 - `le-carnet-monogram-mono.svg`
 - `le-carnet-monogram-compact.svg`
+
+Les variantes officielles et les exports PNG sont servis depuis `frontend/public/`; les anciens concepts `logo-carnet-*` restent archivés dans le frontend et ne doivent pas être utilisés dans l'interface.
 
 Emplacements :
 
@@ -495,6 +498,15 @@ Validation :
 - Fichiers modifiés : `CONTEXTE-LE-CARNET.md`, `README.md`; intégration au même commit de la clarification du périmètre MVP déjà en attente dans `docs/product/business-rules.md`.
 - Vérification : `git diff --check` réussi; Git signale uniquement une conversion potentielle CRLF/LF pour ce fichier. Documentation uniquement, aucun test applicatif requis.
 
+### 27 décembre 2026 — Centralisation des logos dans Next.js
+
+- Déplacement des variantes SVG canoniques, des anciens concepts graphiques et des exports PNG depuis `backend/public/` vers `frontend/public/`.
+- Utilisation des SVG officiels dans le header, le footer, les écrans d'authentification et le favicon Next.js.
+- Maintien des vues Blade existantes sans assets locaux : leurs références de logo pointent maintenant vers `FRONTEND_URL`.
+- Mise à jour du guide des logos, du journal visuel et de la configuration d'environnement backend.
+- Fichiers modifiés : `frontend/public/`, `frontend/components/BrandMark.tsx`, `frontend/components/SiteFooter.tsx`, `frontend/app/login/page.tsx`, `frontend/app/register/page.tsx`, `frontend/app/layout.tsx`, `frontend/app/globals.css`, `frontend/AGENTS.md` (métadonnées générées par Next.js), `backend/config/app.php`, `backend/resources/views/`, `backend/.env.example`, `backend/GUIDE-LOGO.md`, `backend/public/MISES-A-JOUR.md`, `CONTEXTE-LE-CARNET.md`.
+- Vérification : `npm run lint`, `npm run build` et `php artisan view:cache` réussis; les huit variantes et exports PNG répondent en HTTP 200 depuis Next.js, la page Blade `/a-propos` répond en HTTP 200 et pointe sur les logos frontend. Contrôle navigateur de `/`, `/login` et `/register`; aucun débordement horizontal stable aux largeurs 360–1536 px. Le build affiche un avertissement non bloquant car un `package-lock.json` parent est hors du dépôt.
+
 ## 16. État actuel du dépôt
 
 Fichiers UI importants :
@@ -513,12 +525,14 @@ Fichiers UI importants :
 
 Fichiers de logo :
 
-- `backend/public/le-carnet-lockup.svg`
-- `backend/public/le-carnet-lockup-mono.svg`
-- `backend/public/le-carnet-lockup-inverse.svg`
-- `backend/public/le-carnet-monogram.svg`
-- `backend/public/le-carnet-monogram-mono.svg`
-- `backend/public/le-carnet-monogram-compact.svg`
+- `frontend/public/le-carnet-lockup.svg`
+- `frontend/public/le-carnet-lockup-mono.svg`
+- `frontend/public/le-carnet-lockup-inverse.svg`
+- `frontend/public/le-carnet-monogram.svg`
+- `frontend/public/le-carnet-monogram-mono.svg`
+- `frontend/public/le-carnet-monogram-compact.svg`
+- `frontend/public/exports/le-carnet-lockup-2000.png`
+- `frontend/public/exports/le-carnet-monogram-1024.png`
 - `backend/GUIDE-LOGO.md`
 - `backend/public/MISES-A-JOUR.md`
 

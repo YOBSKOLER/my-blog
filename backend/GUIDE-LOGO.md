@@ -97,7 +97,8 @@ Dans une phrase, écris le nom **Le Carnet** (majuscules sur L et C), sans capit
 ## 8. Fichiers et format
 
 - Tous les logos canoniques sont en **SVG** : ils restent nets à toutes les tailles et le monogramme ainsi que le nom sont convertis en tracés, donc aucune police n'est nécessaire.
-- Pour un site web, utilise le SVG directement. Pour les réseaux sociaux et les documents qui n'acceptent pas le SVG, les exports **PNG** sont dans `public/exports/` : monogramme `1024 × 1024 px`, lockup `2000 × 655 px`.
+- Les fichiers de logo canoniques utilisés par l'interface sont servis depuis `frontend/public/`.
+- Pour les réseaux sociaux et les documents qui n'acceptent pas le SVG, les exports **PNG** sont dans `frontend/public/exports/` : monogramme `1024 × 1024 px`, lockup `2000 × 655 px`.
 - Les deux exports PNG ont un fond transparent ; compose le lockup sur le fond papier `#F5F3ED` pour les présentations.
 - Garde toujours les SVG d'origine comme fichiers de référence.
 - Dans le site, le lockup couleur est utilisé dans l'en-tête et sur « À propos », le monogramme couleur dans le pied de page et les écrans de connexion/inscription, et le monogramme compact comme favicon.

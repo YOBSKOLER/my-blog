@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
+import BrandMark from "../../components/BrandMark";
 
 const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api").replace(/\/$/, "");
 const backendUrl = apiUrl.replace(/\/api$/, "");
@@ -53,7 +54,7 @@ function LoginForm() {
     <main className="auth-page">
       <aside className="auth-visual">
         <Link href="/" className="auth-brand" aria-label="Le Carnet — accueil">
-          <span>c</span>
+          <BrandMark variant="monogram" className="auth-brand-mark" />
           <strong>Le Carnet</strong>
         </Link>
         <div className="auth-visual-copy">

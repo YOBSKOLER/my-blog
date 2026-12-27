@@ -2,7 +2,7 @@
     <div class="site-shell footer-shell">
         <div class="footer-main">
             <a href="{{ route('posts') }}" class="header-logo" aria-label="Le Carnet — accueil">
-                <img src="{{ asset('le-carnet-lockup.svg') }}" alt="" width="397" height="130">
+                <img src="{{ rtrim(config('app.frontend_url'), '/') }}/le-carnet-lockup.svg" alt="" width="397" height="130">
             </a>
 
             <nav class="footer-navigation" aria-label="Liens de pied de page">

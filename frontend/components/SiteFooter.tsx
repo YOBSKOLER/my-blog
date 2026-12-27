@@ -14,8 +14,9 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="section-shell footer-inner">
         <div className="footer-brand-column">
-          <Link className="brand-link" href="/#accueil" aria-label="Le Carnet, retour en haut">
-            <BrandMark />
+          <Link className="brand-link footer-brand-link" href="/#accueil" aria-label="Le Carnet, retour en haut">
+            <BrandMark variant="monogram" />
+            <span className="footer-brand-name">Le Carnet</span>
           </Link>
           <p>À Douala, les bonnes relations font les bonnes adresses.</p>
         </div>

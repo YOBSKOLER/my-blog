@@ -105,7 +105,9 @@ Ton fichier : disque terracotta, cercle clair à 32 % d'opacité, « C » majusc
 - [x] Version inversée pour fonds charbon.
 - [x] Monogramme compact sans filets pour le favicon.
 - [x] Guide `GUIDE-LOGO.md` synchronisé avec les fichiers canoniques et leurs usages.
-- [x] Exports PNG de diffusion : `exports/le-carnet-monogram-1024.png` et `exports/le-carnet-lockup-2000.png`.
+- [x] Exports PNG de diffusion : `frontend/public/exports/le-carnet-monogram-1024.png` et `frontend/public/exports/le-carnet-lockup-2000.png`.
+
+Les variantes SVG et les exports PNG ont été déplacés dans `frontend/public/`, qui est désormais leur emplacement de référence pour le produit.
 
 ---
 

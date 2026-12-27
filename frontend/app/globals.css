@@ -95,24 +95,18 @@ textarea {
   flex: 0 0 auto;
 }
 
-.brand-lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
+.brand-image {
+  display: block;
+  flex: 0 0 auto;
+  height: auto;
 }
 
-.brand-symbol {
-  width: 43px;
-  height: 46px;
-  overflow: visible;
-  color: var(--ink);
+.brand-image-lockup {
+  width: 260px;
 }
 
-.brand-name {
-  font-family: var(--serif);
-  font-size: 20px;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
+.brand-image-monogram {
+  width: 42px;
 }
 
 .main-nav,
@@ -1449,15 +1443,14 @@ textarea {
   font-size: 22px;
 }
 
-.auth-brand > span {
-  display: grid;
+.auth-brand-mark {
   width: 42px;
   height: 42px;
-  place-items: center;
+  padding: 4px;
   border: 1px solid rgb(255 254 250 / 42%);
   border-radius: 50%;
-  font-size: 31px;
-  line-height: 1;
+  background: var(--surface);
+  object-fit: contain;
 }
 
 .auth-brand strong {
@@ -1656,13 +1649,20 @@ textarea {
   font-size: 12px;
 }
 
-.footer-inner .brand-symbol {
-  width: 34px;
-  height: 37px;
+.footer-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.footer-inner .brand-name {
+.footer-brand-link .brand-image-monogram {
+  width: 34px;
+}
+
+.footer-brand-name {
+  font-family: var(--serif);
   font-size: 16px;
+  letter-spacing: 0.06em;
 }
 
 .footer-inner p,
@@ -1893,18 +1893,8 @@ textarea {
     gap: 10px;
   }
 
-  .brand-lockup {
-    gap: 5px;
-  }
-
-  .brand-symbol {
-    width: 34px;
-    height: 39px;
-  }
-
-  .brand-name {
-    font-size: 15px;
-    letter-spacing: 0.12em;
+  .brand-image-lockup {
+    width: 205px;
   }
 
   .main-nav {

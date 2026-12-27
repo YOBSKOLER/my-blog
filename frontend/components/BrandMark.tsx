@@ -1,20 +1,35 @@
-export default function BrandMark() {
+import Image from "next/image";
+
+type BrandMarkVariant = "lockup" | "monogram";
+
+const brandAssets = {
+  lockup: {
+    src: "/le-carnet-lockup.svg",
+    width: 397,
+    height: 130,
+  },
+  monogram: {
+    src: "/le-carnet-monogram.svg",
+    width: 100,
+    height: 100,
+  },
+} satisfies Record<BrandMarkVariant, { src: string; width: number; height: number }>;
+
+export default function BrandMark({
+  variant = "lockup",
+  className,
+}: Readonly<{ variant?: BrandMarkVariant; className?: string }>) {
+  const asset = brandAssets[variant];
+
   return (
-    <span className="brand-lockup" aria-label="Le Carnet">
-      <svg className="brand-symbol" viewBox="0 0 74 78" aria-hidden="true">
-        <text
-          x="4"
-          y="56"
-          fill="currentColor"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontSize="66"
-        >
-          c
-        </text>
-        <circle cx="53" cy="49" r="3.3" fill="var(--coral)" />
-        <path d="M7 64h50M7 69h41" fill="none" stroke="var(--olive)" strokeWidth="1.3" />
-      </svg>
-      <span className="brand-name">Le Carnet</span>
-    </span>
+    <Image
+      src={asset.src}
+      alt=""
+      aria-hidden="true"
+      className={className ?? `brand-image brand-image-${variant}`}
+      width={asset.width}
+      height={asset.height}
+      unoptimized
+    />
   );
 }
