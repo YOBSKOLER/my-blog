@@ -72,8 +72,8 @@ export default function RegisterPage() {
           {error && <p className="auth-error" role="alert">{error}</p>}
 
           <div className="auth-providers">
-            <a href={`${backendUrl}/auth/google/redirect`}><span>Continuer avec Google</span></a>
-            <a href={`${backendUrl}/auth/apple/redirect`}><span>Continuer avec Apple</span></a>
+            <a href={`${backendBaseUrl}/auth/google/redirect`}><span>Continuer avec Google</span></a>
+            <a href={`${backendBaseUrl}/auth/apple/redirect`}><span>Continuer avec Apple</span></a>
           </div>
           <p className="auth-legal">
             En continuant, vous acceptez nos <Link href="/legal/conditions-generales">conditions générales</Link> et notre <Link href="/legal/confidentialite">politique de confidentialité</Link>.

@@ -85,32 +85,38 @@ export default function Home() {
             professionnels recommandés par des personnes qui engagent leur nom.
           </p>
           <div className="hero-actions">
-            <a className="button" href="#principe">
-              Découvrir le principe
-              <span className="button-arrow" aria-hidden="true">
-                ↗
-              </span>
+            <a className="button" href="/login">
+              Rejoindre Le Carnet
             </a>
-            <a className="text-link" href="#quartiers">
-              Voir les quartiers pilotes
+            <a className="text-link" href="#principe">
+              Découvrir le principe
             </a>
           </div>
           <p className="hero-note">
-            Pas un CV à parcourir. Pas un numéro trouvé au hasard.
+            Pas de relation et de carnet d’adresses au hasard.
           </p>
         </div>
 
-        <div className="hero-art" aria-label="Aperçu de la recommandation sur Le Carnet">
+        <div
+          className="hero-art"
+          aria-label="Aperçu de la recommandation sur Le Carnet"
+        >
           <NetworkArtwork />
           <div className="art-caption">
             <span className="caption-dot" />
             Un carnet d’adresses qui se transmet
           </div>
-          <div className="network-stack" aria-label="Exemples illustratifs, pas des profils réels">
-            <article className="service-card service-card-back card-tech" tabIndex={0}>
+          <div
+            className="network-stack"
+            aria-label="Exemples illustratifs, pas des profils réels"
+          >
+            <article
+              className="service-card service-card-back card-tech"
+              tabIndex={0}
+            >
               <div className="card-topline">
                 <span>Services tech</span>
-                <span className="card-number">04</span>
+                <span className="card-number">03</span>
               </div>
               <h2>Le bon contact, déjà dans votre réseau.</h2>
               <div className="card-footer">
@@ -122,7 +128,10 @@ export default function Home() {
                 <span>Recommandation nominative</span>
               </div>
             </article>
-            <article className="service-card service-card-back card-plumbing" tabIndex={0}>
+            <article
+              className="service-card service-card-back card-plumbing"
+              tabIndex={0}
+            >
               <div className="card-topline">
                 <span>Plomberie · Makepe</span>
                 <span className="card-number">02</span>
@@ -149,7 +158,10 @@ export default function Home() {
                   <strong>Recommandation visible</strong>
                   <small>Quelqu’un engage sa réputation.</small>
                 </span>
-                <span className="recommendation-check" aria-label="Recommandation">
+                <span
+                  className="recommendation-check"
+                  aria-label="Recommandation"
+                >
                   <svg viewBox="0 0 16 16" aria-hidden="true">
                     <path d="m3.5 8.2 2.8 2.8 6.2-6.1" />
                   </svg>
@@ -161,7 +173,9 @@ export default function Home() {
               </div>
             </article>
           </div>
-          <p className="art-disclaimer">Aperçu illustratif · aucune fiche réelle</p>
+          <p className="art-disclaimer">
+            Aperçu illustratif · aucune fiche réelle
+          </p>
           <div className="orbit-note">
             <span className="orbit-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none">
@@ -177,10 +191,6 @@ export default function Home() {
             </span>
           </div>
         </div>
-        <a className="hero-scroll" href="#constat">
-          <span />
-          Le constat
-        </a>
       </section>
 
       <section className="launch-bar" aria-label="Périmètre du lancement">
@@ -207,7 +217,9 @@ export default function Home() {
             <span className="quote-mark" aria-hidden="true">
               “
             </span>
-            <blockquote>Tu connais un bon plombier près de Makepe&nbsp;?</blockquote>
+            <blockquote>
+              Tu connais un bon plombier près de Makepe&nbsp;?
+            </blockquote>
             <p>La bonne question circule déjà partout à Douala.</p>
           </div>
           <div className="problem-copy">
@@ -256,13 +268,30 @@ export default function Home() {
               <span className="trust-person">C</span>
             </div>
             <div className="trust-labels">
-              <span>Une personne<br />recommande</span>
-              <span>Le contact est<br />identifié</span>
-              <span>Le client<br />confirme</span>
+              <span>
+                Une personne
+                <br />
+                recommande
+              </span>
+              <span>
+                Le contact est
+                <br />
+                identifié
+              </span>
+              <span>
+                Le client
+                <br />
+                confirme
+              </span>
             </div>
             <div className="trust-card-note">
-              <span className="trust-note-mark" aria-hidden="true">c.</span>
-              <p>Pas de promesse anonyme. Une relation qui peut répondre de son conseil.</p>
+              <span className="trust-note-mark" aria-hidden="true">
+                c.
+              </span>
+              <p>
+                Pas de promesse anonyme. Une relation qui peut répondre de son
+                conseil.
+              </p>
             </div>
           </div>
         </div>
@@ -272,23 +301,35 @@ export default function Home() {
         <div className="section-heading section-heading-centered">
           <p className="eyebrow">Simple comme dans la vraie vie</p>
           <h2>Un contact utile, en trois étapes.</h2>
-          <p>Pas de messagerie en plus. Vous échangez directement avec le professionnel.</p>
+          <p>
+            Pas de messagerie en plus. Vous échangez directement avec le
+            professionnel.
+          </p>
         </div>
         <ol className="steps-grid">
           <li className="step-card">
             <span className="step-index">01</span>
             <h3>Cherchez près de vous</h3>
-            <p>Choisissez un métier et un quartier parmi ceux du lancement à Douala.</p>
+            <p>
+              Choisissez un métier et un quartier parmi ceux du lancement à
+              Douala.
+            </p>
           </li>
           <li className="step-card">
             <span className="step-index">02</span>
             <h3>Voyez qui recommande</h3>
-            <p>La recommandation est rattachée à une personne, pas à une note anonyme.</p>
+            <p>
+              La recommandation est rattachée à une personne, pas à une note
+              anonyme.
+            </p>
           </li>
           <li className="step-card">
             <span className="step-index">03</span>
             <h3>Contactez directement</h3>
-            <p>Appelez ou passez par WhatsApp. Après le travail, confirmez votre expérience.</p>
+            <p>
+              Appelez ou passez par WhatsApp. Après le travail, confirmez votre
+              expérience.
+            </p>
           </li>
         </ol>
       </section>
@@ -335,7 +376,10 @@ export default function Home() {
             avec des contacts que l’on peut rencontrer et vérifier.
           </p>
         </div>
-        <div className="neighborhood-map" aria-label="Quartiers de lancement à Douala">
+        <div
+          className="neighborhood-map"
+          aria-label="Quartiers de lancement à Douala"
+        >
           <svg className="map-lines" viewBox="0 0 500 310" aria-hidden="true">
             <path d="M52 91 166 53l92 54 106-39 83 63-48 109-114 23-98-44-99 31-37-91Z" />
             <path d="m52 91 135 128 71-112 127 14-99 108-28-122-161-54 205 68 97-44" />
@@ -356,7 +400,10 @@ export default function Home() {
           <span className="map-label map-label-bonanjo">Bonanjo</span>
           <span className="map-caption">Douala · quartiers pilotes</span>
         </div>
-        <ul className="neighborhood-pills" aria-label="Les cinq quartiers pilotes">
+        <ul
+          className="neighborhood-pills"
+          aria-label="Les cinq quartiers pilotes"
+        >
           {pilotNeighborhoods.map((neighborhood) => (
             <li key={neighborhood}>{neighborhood}</li>
           ))}
@@ -375,7 +422,9 @@ export default function Home() {
           </div>
           <a className="button button-light" href="/register">
             Rejoindre Le Carnet
-            <span className="button-arrow" aria-hidden="true">↗</span>
+            <span className="button-arrow" aria-hidden="true">
+              ↗
+            </span>
           </a>
         </div>
       </section>

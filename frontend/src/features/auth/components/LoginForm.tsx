@@ -73,8 +73,8 @@ function LoginForm() {
           {(error || socialError) && <p className="auth-error" role="alert">{error || socialError}</p>}
 
           <div className="auth-providers">
-            <a href={`${backendUrl}/auth/google/redirect`}><span>Continuer avec Google</span></a>
-            <a href={`${backendUrl}/auth/apple/redirect`}><span>Continuer avec Apple</span></a>
+            <a href={`${backendBaseUrl}/auth/google/redirect`}><span>Continuer avec Google</span></a>
+            <a href={`${backendBaseUrl}/auth/apple/redirect`}><span>Continuer avec Apple</span></a>
           </div>
           <div className="auth-divider"><span />ou avec votre adresse e-mail<span /></div>
 

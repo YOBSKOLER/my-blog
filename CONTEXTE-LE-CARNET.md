@@ -512,18 +512,31 @@ Validation :
 - Fichiers modifiés : `frontend/public/`, `frontend/components/BrandMark.tsx`, `frontend/components/SiteFooter.tsx`, `frontend/app/login/page.tsx`, `frontend/app/register/page.tsx`, `frontend/app/layout.tsx`, `frontend/app/globals.css`, `frontend/AGENTS.md` (métadonnées générées par Next.js), `backend/config/app.php`, `backend/resources/views/`, `backend/.env.example`, `backend/GUIDE-LOGO.md`, `backend/public/MISES-A-JOUR.md`, `CONTEXTE-LE-CARNET.md`.
 - Vérification : `npm run lint`, `npm run build` et `php artisan view:cache` réussis; les huit variantes et exports PNG répondent en HTTP 200 depuis Next.js, la page Blade `/a-propos` répond en HTTP 200 et pointe sur les logos frontend. Contrôle navigateur de `/`, `/login` et `/register`; aucun débordement horizontal stable aux largeurs 360–1536 px. Le build affiche un avertissement non bloquant car un `package-lock.json` parent est hors du dépôt.
 
+### 27 décembre 2026 — Structuration scalable Next.js et Laravel
+
+- Migration des routes et composants Next.js vers `frontend/src/`, avec séparation par route groups `(marketing)` et `(auth)` sans changement des URLs publiques. Suppression du routage conditionnel du chrome : header/footer sont portés par le layout marketing; l'authentification conserve son layout sans chrome.
+- Conservation du favicon seal choisi précédemment et des actifs statiques sous `frontend/public/`.
+- Organisation des composants partagés, fonctionnalités réellement existantes (`auth`, `legal`) et configuration API sous `src/components/`, `src/features/` et `src/lib/api/`; aucun dossier de fonctionnalité future vide n'a été ajouté.
+- Versionnement des endpoints d'authentification sous `/api/v1/auth/*`, alias `/api/auth/*` préservés, demandes de validation et Resource utilisateur explicites. Les exceptions CSRF restent limitées aux routes de mutation d'authentification.
+- Déplacement des contrôleurs OAuth et des articles historiques sous `Controllers/Web/`, des requêtes correspondantes sous `Requests/Web/Posts/`; conservation des routes et vues Blade existantes, sans les confondre avec l'interface produit migrée.
+- Mise à jour des architectures frontend/backend, des conventions API, de la configuration Docker et du README produit; les limites et fonctionnalités non construites restent explicites.
+- Fichiers principaux : `frontend/src/`, `frontend/tsconfig.json`, `.env.example`, `docker-compose.yml`, `backend/app/Http/`, `backend/routes/`, `backend/bootstrap/app.php`, `backend/tests/Feature/Http/Controllers/Api/V1/Auth/AuthControllerTest.php`, `docs/architecture/`, `docs/api/`, `README.md`.
+- Vérifications : `npm run lint` réussi; `npm run build` réussi avec `/`, `/login`, `/register` et `/legal/[slug]` présents. Le premier build a révélé un ancien dossier racine `frontend/app` vide qui masquait `src/app`; le dossier confirmé vide a été retiré puis le build relancé et contrôlé.
+- Vérifications backend : `php artisan test --compact` réussi (12 tests, 52 assertions); `php artisan route:list --path=api -v` affiche les 8 routes versionnées et rétrocompatibles; `php vendor/bin/pint --test ...` réussi. Aucune migration de base de données ou dépendance ajoutée.
+- Limite : Next.js signale encore un `package-lock.json` parent à `C:\Users\dell`; l'avertissement Turbopack n'empêche pas le build. Les sessions SPA, les paramètres production CSRF/CORS/cookies et le sort futur des vues d'articles Blade restent à décider.
+
 ## 16. État actuel du dépôt
 
 Fichiers UI importants :
 
-- `frontend/app/page.tsx`
-- `frontend/app/globals.css`
-- `frontend/app/layout.tsx`
-- `frontend/app/login/page.tsx`
-- `frontend/app/register/page.tsx`
-- `frontend/app/legal/[slug]/page.tsx`
-- `frontend/components/SiteHeader.tsx`
-- `frontend/components/SiteFooter.tsx`
+- `frontend/src/app/(marketing)/page.tsx`
+- `frontend/src/app/globals.css`
+- `frontend/src/app/layout.tsx`
+- `frontend/src/app/(auth)/login/page.tsx`
+- `frontend/src/app/(auth)/register/page.tsx`
+- `frontend/src/app/(marketing)/legal/[slug]/page.tsx`
+- `frontend/src/components/layout/SiteHeader.tsx`
+- `frontend/src/components/layout/SiteFooter.tsx`
 - `backend/resources/views/components/layout.blade.php`
 - `backend/resources/views/components/footer.blade.php`
 - `backend/resources/views/components/header.blade.php`
