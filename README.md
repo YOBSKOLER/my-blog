@@ -1,28 +1,49 @@
 # Le Carnet
 
-Plateforme professionnelle de recommandations nominatives pour Douala et l’Afrique francophone.
+Le Carnet structure le bouche-à-oreille professionnel pour aider chacun à trouver un prestataire de confiance, recommandé par une personne identifiable.
 
-## Applications
+Le produit démarre à Douala. Son ambition à long terme est de valoriser les relations professionnelles, les compétences et les opportunités en Afrique francophone. Cette ambition ne doit pas être confondue avec le périmètre du MVP.
 
-- `frontend/` : interface Next.js.
-- `backend/` : API Laravel, logique métier, authentification et données.
-- `docs/` : documentation produit, technique et juridique.
-- `infrastructure/` : Docker, Nginx et préparation du déploiement.
-- `scripts/` : scripts d’installation locale.
+## Périmètre produit
 
-## Développement
+Le MVP vise à valider la découverte locale de prestataires, les recommandations nominatives avec contexte, le contact direct et la confirmation d'une prestation. Il est limité aux quartiers et métiers pilotes définis dans le [contexte de référence](CONTEXTE-LE-CARNET.md).
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+Les recommandations, les prestations confirmées, les réalisations et les identités vérifiées sont des preuves distinctes. Une recommandation ne garantit pas un résultat et aucune note globale de réputation n'est définie pour le MVP.
 
-```powershell
-cd backend
-composer install
-php artisan serve
-```
+Le fil d'actualité, les connexions, les entreprises, la messagerie, l'emploi et l'expansion multi-ville restent hors périmètre jusqu'à une décision produit explicite.
 
-Voir `CONTEXTE-LE-CARNET.md` pour les décisions produit et les conventions du projet.
-L’index des documents est dans [`docs/README.md`](docs/README.md).
+## Architecture
+
+- **`frontend/`** — interface web Next.js, incluant la landing page, les formulaires d'authentification et les pages juridiques.
+- **`backend/`** — API Laravel, sessions, callbacks OAuth et logique métier.
+- **`docs/`** — documentation produit, architecture, API, design et exigences juridiques.
+- **`infrastructure/`** — ressources Docker, configuration Nginx et préparation au déploiement.
+- **`scripts/`** — scripts d'aide à la configuration du projet.
+
+Next.js est responsable des interfaces. Laravel reste responsable des API et des règles métier. Les détails des contrats et les écarts entre la cible documentée et l'implémentation sont consignés dans la documentation centrale.
+
+## État du produit
+
+La landing page, les formulaires de connexion et d'inscription ainsi que les pages juridiques sont rendus par Next.js. Laravel fournit les endpoints d'authentification et les intégrations OAuth.
+
+La recherche réelle par métier et quartier, les profils prestataires et le parcours complet de recommandation et de confirmation restent à construire. Les exemples affichés dans les interfaces sont illustratifs et ne constituent pas des données de traction ou un annuaire opérationnel.
+
+## Documentation de référence
+
+- [Contexte et décisions du projet](CONTEXTE-LE-CARNET.md)
+- [Index de la documentation](docs/README.md)
+- [Vision produit](docs/product/product-vision.md)
+- [Feuille de route](docs/product/roadmap.md)
+- [Règles métier](docs/product/business-rules.md)
+- [Architecture système](docs/architecture/system-design.md)
+- [Architecture frontend](docs/architecture/frontend-architecture.md)
+- [Architecture backend](docs/architecture/backend-architecture.md)
+- [Conventions API](docs/api/api-conventions.md)
+- [Design system](docs/design/design-system.md)
+- [Exigences juridiques](docs/legal/legal-requirements.md)
+
+Les spécifications de cible ne signifient pas que les fonctionnalités correspondantes sont déjà disponibles. Le [contexte de référence](CONTEXTE-LE-CARNET.md) et l'état du code font foi.
+
+## Cadre du dépôt
+
+Ce dépôt sert au développement et au suivi professionnel du produit Le Carnet. Ce README présente le produit, son périmètre et son architecture; il n'est pas une notice de contribution open source ni un guide de commandes d'installation.

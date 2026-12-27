@@ -2,6 +2,8 @@
 
 Ce document exprime les règles cibles communes aux interfaces et aux API. Laravel est la source de vérité pour leur application; les contrôles Next.js servent uniquement à l’expérience utilisateur.
 
+**Périmètre :** les règles de recherche, profils prestataires, recommandations, contact, confirmation, signalement et contestation s’appliquent au MVP. Les sections connexions, abonnements, entreprises, publications et fil décrivent des phases ultérieures et ne doivent pas être implémentées avant validation du MVP et décision produit explicite. Voir [la feuille de route](roadmap.md).
+
 ## Comptes et identités
 
 - Un compte utilisateur possède une adresse e-mail unique et un identifiant public unique.
@@ -64,7 +66,7 @@ Ce document exprime les règles cibles communes aux interfaces et aux API. Larav
 - Une recommandation n’est pas une garantie absolue de qualité ou de résultat.
 - Le professionnel ne peut ni s’approprier une recommandation faite par autrui, ni modifier l’identité ou le sens du recommandeur.
 - Les accusations non vérifiées, recommandations abusives et confirmations fictives sont interdites et signalables.
-- Ne pas calculer immédiatement un score réputationnel global; afficher les preuves, leur origine et leur niveau de vérification séparément.
+- Aucun score réputationnel global n’est défini pour le MVP. Toute proposition future de score nécessite une décision produit explicite et des règles testables, explicables et contestables. En attendant, afficher les preuves, leur origine et leur niveau de vérification séparément.
 
 ## Fil hybride
 

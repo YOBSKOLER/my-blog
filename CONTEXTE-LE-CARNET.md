@@ -23,6 +23,7 @@ Pour toute nouvelle fonctionnalité, correction ou modification visuelle :
 5. Ne pas supprimer l'historique précédent.
 6. Ajouter les validations réellement exécutées : commandes, résultats, limites et échecs connus.
 7. Utiliser des résultats vérifiés plutôt que des affirmations non testées.
+8. Après chaque mise à jour livrable, créer un commit local avec un message concis et explicite suivant les conventions du dépôt (type Conventional Commits, par exemple `docs: ...` ou `fix: ...`). Ne jamais pousser ce commit sans demande explicite.
 
 Une bonne entrée contient :
 
@@ -107,6 +108,8 @@ Parcours client :
 - Contacter le professionnel par appel ou WhatsApp
 - Confirmer le travail après réalisation
 
+Ces écrans décrivent le périmètre autorisé, pas un état déjà livré. La landing actuelle présente le produit; la recherche, les profils de prestataires et le flux complet de recommandation restent à construire.
+
 ## 5. Séparation entre MVP et vision long terme
 
 | Périmètre | Fonctionnalités |
@@ -134,6 +137,7 @@ Ne pas construire maintenant :
 - Score global avancé
 - Pages entreprises, équipes et recrutement
 - Bouton Recommander sur les offres d'emploi
+
 Ces fonctions correspondent aux phases ultérieures. Leur conception peut être documentée, mais leur implémentation attend une décision produit explicite.
 
 ## 7. Contraintes fortes
@@ -247,11 +251,13 @@ Sections principales :
 - Liste des métiers
 - Carte des quartiers
 - Appel à l'action
-- Footer backend existant hors périmètre Next
+- Footer partagé Next.js
+
+La landing présente le MVP, mais ses exemples de professionnels et sa recherche illustrée ne constituent pas encore un annuaire opérationnel.
 
 ## 11. Pages d'authentification
 
-Les pages Blade de connexion et d'inscription ont été mises à jour.
+Les formulaires sont rendus par Next.js; Laravel conserve les endpoints d'authentification, les sessions et les callbacks OAuth.
 
 Décisions :
 
@@ -270,13 +276,14 @@ Décisions :
 - Navigation claire entre les deux formulaires.
 - Responsive mobile : la colonne de marque devient une bannière compacte.
 
-Fichiers :
+Fichiers principaux :
 
-- `backend/resources/views/auth/login.blade.php`
-- `backend/resources/views/auth/register.blade.php`
-- `backend/resources/views/components/layout.blade.php`
-- `backend/resources/views/components/auth/social-providers.blade.php`
-- `backend/resources/css/app.css`
+- `frontend/app/login/page.tsx`
+- `frontend/app/register/page.tsx`
+- `frontend/components/Chrome.tsx`
+- `frontend/app/globals.css`
+- `backend/app/Http/Controllers/Api/AuthController.php`
+- `backend/routes/api.php`
 
 ## 12. Identité visuelle
 
@@ -468,6 +475,25 @@ Validation :
 - Vérification desktop et mobile : aucun débordement horizontal détecté sur la vue testée.
 - Aucun header ni footer détecté sur `/login` et `/register`.
 - Vérification avec Vite démarré.
+
+### 27 décembre 2026 — Clarification du périmètre MVP et long terme
+
+- Distinction explicite entre le MVP de prestataires de confiance à Douala et l'ambition de réseau professionnel africain.
+- Confirmation que le MVP porte sur la recherche métier/quartier, les profils prestataires, les recommandations contextualisées, les contacts directs et les confirmations.
+- Maintien hors périmètre du fil d'actualité, des connexions/abonnements, des pages entreprises, de la messagerie et de l'emploi jusqu'à validation du MVP et décision explicite.
+- Les objectifs chiffrés terrain sont des cibles, pas des résultats acquis.
+- Une recommandation, une confirmation et une réalisation sont des preuves distinctes; aucun score global ni baisse automatique de réputation n'est défini.
+- Alignement de la vision et de la roadmap dans `docs/product/`.
+- Mise à jour de l'état courant des interfaces d'authentification Next.js.
+- Validation : relecture croisée du contexte, de la vision et de la roadmap; pas de code fonctionnel modifié.
+
+### 27 décembre 2026 — Règle de commit et README produit
+
+- Ajout d'une règle de livraison exigeant un commit local après chaque mise à jour, avec un message conventionnel et sans push sans demande explicite.
+- Remplacement du README orienté commandes par une présentation professionnelle du produit, de son périmètre MVP, de son architecture et de son état réel.
+- Précision que les fonctionnalités de recherche, de profils et de recommandation restent à construire et que les exemples d'interface sont illustratifs.
+- Fichiers modifiés : `CONTEXTE-LE-CARNET.md`, `README.md`; intégration au même commit de la clarification du périmètre MVP déjà en attente dans `docs/product/business-rules.md`.
+- Vérification : `git diff --check` réussi; Git signale uniquement une conversion potentielle CRLF/LF pour ce fichier. Documentation uniquement, aucun test applicatif requis.
 
 ## 16. État actuel du dépôt
 
