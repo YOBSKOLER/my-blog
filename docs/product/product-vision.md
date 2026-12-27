@@ -2,9 +2,11 @@
 
 ## Positionnement
 
-**Le réseau professionnel africain où les relations ouvrent des portes et où la confiance construit la réputation.**
+**Ambition long terme : le réseau professionnel africain où les relations ouvrent des portes et où la confiance construit la réputation.**
 
 Le Carnet est une plateforme professionnelle conçue pour connecter les personnes, valoriser les compétences, rendre les recommandations plus transparentes et ouvrir l’accès aux opportunités. L’ambition est de structurer les relations professionnelles déjà présentes dans les communautés, en commençant au Cameroun, puis en s’étendant progressivement en Afrique francophone et au-delà.
+
+**Positionnement du MVP :** « Trouve un prestataire de confiance, recommandé par quelqu'un. » La première version valide à Douala la découverte locale, la recommandation nominative et contextualisée, le contact direct et la confirmation d’expérience. Elle n’est pas un réseau social généraliste.
 
 > Les relations ouvrent des portes. La confiance construit la réputation. Le talent mérite d’être découvert, et la confiance mérite d’être vérifiable.
 
@@ -61,6 +63,22 @@ Les preuves doivent rester distinctes et compréhensibles : recommandation publi
 - Préférer une première communauté active et crédible à une expansion trop large.
 - Ne jamais inventer utilisateurs, témoignages, statistiques, partenaires ou certifications.
 
+## Périmètre produit
+
+| Étape | Objectif | Capacités principales |
+
+|---|---|---|
+| MVP — confiance locale à Douala | Valider l’utilité des recommandations responsables | Recherche métier/quartier, liste et profils de prestataires, recommandation avec contexte, contact par appel/WhatsApp, confirmation, signalement et contestation |
+| Phase suivante — réseau professionnel | Faire vivre les identités et relations professionnelles | Profils enrichis, connexions, abonnements, publications et fil hybride, compétences et réalisations |
+| Phase suivante — écosystème | Transformer les relations en opportunités | Pages entreprises et équipes, messagerie, emploi/recrutement, collaborations commerciales |
+| Expansion | Étendre un système éprouvé | Autres villes/pays, vérification renforcée, réputation portable et services complémentaires |
+
+Les catégories du MVP sont limitées aux métiers de lancement définis dans [le contexte du projet](../../CONTEXTE-LE-CARNET.md). La liste détaillée des quartiers et des métiers y fait autorité.
+
+## Réputation juste
+
+Une recommandation publiée, une expérience confirmée, une réalisation et une identité vérifiée sont des éléments distincts. Une recommandation n’est pas une garantie absolue. Une confirmation défavorable, un désaccord ou un signalement ne doit pas entraîner automatiquement une pénalité ou une baisse de score. Le MVP ne définit aucun score global; toute évolution du modèle de réputation nécessite des règles explicables, contestables et validées.
+
 ## Risques à éviter
 
 1. Devenir une copie miniature d’un réseau professionnel existant sans mécanisme distinctif.
@@ -69,6 +87,6 @@ Les preuves doivent rester distinctes et compréhensibles : recommandation publi
 4. Publier ou exposer des relations et recommandations sans protection adéquate.
 5. Construire trop de modules avant d’avoir validé l’utilité et l’adoption.
 
-## Périmètre et statut
+## Statut
 
-Cette vision décrit **l’ambition à long terme**, pas l’état actuel des fonctionnalités. Les phases et priorités d’implémentation sont détaillées dans [la feuille de route](roadmap.md). Les documents d’architecture et de données décrivent une cible; ils ne signifient pas que ces tables, endpoints ou règles sont déjà implémentés.
+Cette vision distingue **ambition long terme**, **MVP actif** et **fonctionnalités futures**. Les phases et priorités d’implémentation sont détaillées dans [la feuille de route](roadmap.md). Les documents d’architecture et de données décrivent une cible; ils ne signifient pas que ces tables, endpoints ou règles sont déjà implémentés. Le MVP reste l’autorité de périmètre tant qu’une décision produit explicite ne l’a pas fait évoluer.

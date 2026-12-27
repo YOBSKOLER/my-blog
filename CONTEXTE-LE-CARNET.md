@@ -1,6 +1,6 @@
 # Le Carnet — journal de projet et contexte IA
 
-Dernière mise à jour : 25 décembre 2026
+Dernière mise à jour : 27 décembre 2026
 
 Ce fichier est le journal de référence du projet. Toute décision importante, toute modification fonctionnelle, toute modification visuelle et toute validation devront y être ajoutées après chaque mise à jour.
 
@@ -36,27 +36,40 @@ Une bonne entrée contient :
 
 ## 3. Vision produit
 
-Le Carnet est une plateforme de confiance professionnelle pensée pour Douala puis pour l'Afrique francophone.
+### Ambition à long terme
 
-Positionnement actuel :
+Le Carnet a vocation à devenir un réseau professionnel conçu pour les réalités africaines, permettant aux personnes, indépendants, prestataires et entreprises de développer leur identité professionnelle, leurs relations, leur réputation et leur accès aux opportunités.
+
+Les piliers à long terme sont :
+
+1. Identité et parcours professionnels.
+2. Réseau de connexions et d'abonnements.
+3. Réputation contextualisée par les recommandations, expériences et réalisations.
+4. Opportunités de collaboration, de services et, plus tard, d'emploi.
+
+Cette ambition ne constitue pas le périmètre de la première version.
+
+### Positionnement du MVP
 
 « Trouve un prestataire de confiance, recommandé par quelqu'un. »
 
-La différence essentielle avec LinkedIn, les annuaires et les groupes sociaux est la recommandation responsable :
+Le MVP est un service local de découverte de prestataires à Douala, avec des recommandations nominatives et contextualisées, la possibilité de contacter directement le professionnel et de confirmer une prestation. Il vise à valider le mécanisme de confiance avant de devenir un réseau professionnel plus large.
+
+La différence recherchée dans ce MVP est la recommandation responsable :
 
 - Le recommandeur doit avoir un compte avec son numéro vérifié.
 - Son nom reste visible sur la recommandation.
-- Après le travail, le client confirme que le travail a été bien fait ou non.
-- Les bonnes recommandations améliorent la réputation du recommandeur.
-- Les mauvaises recommandations dégradent cette réputation.
+- Après la prestation, le client peut confirmer son expérience.
+- Une recommandation et une prestation confirmée sont des preuves distinctes.
+- Aucune recommandation ne garantit absolument le résultat d'une prestation.
 
-La recommandation engage une personne réelle et identifiable, comme dans la vraie vie.
+Une confirmation défavorable ou une contestation doit être examinée selon une procédure équitable; elle ne réduit pas automatiquement une note de réputation. Aucun score global de réputation n'est défini pour le MVP.
 
 ## 4. Phase active
 
-### Phase 1 — Prestataires de confiance à Douala
+### MVP — Prestataires de confiance à Douala
 
-Zones de lancement uniquement :
+La première version est limitée aux zones suivantes :
 
 - Makepe
 - Bonamoussadi
@@ -64,7 +77,7 @@ Zones de lancement uniquement :
 - Bonapriso
 - Bonanjo
 
-Catégories uniquement :
+Catégories de lancement :
 
 1. Plomberie
 2. Électricité
@@ -73,7 +86,7 @@ Catégories uniquement :
 5. Photo et vidéo événementiel
 6. Services tech : sites web, maintenance PC ou téléphone, réseaux ou Wi-Fi, caméras, graphisme et community management
 
-Objectifs :
+Objectifs opérationnels du pilote (cibles, pas des résultats déjà atteints) :
 
 - 100 prestataires vérifiés
 - 70 prestataires trouvés sur le terrain
@@ -94,7 +107,19 @@ Parcours client :
 - Contacter le professionnel par appel ou WhatsApp
 - Confirmer le travail après réalisation
 
-## 5. Hors périmètre tant que la phase 1 n'est pas validée
+## 5. Séparation entre MVP et vision long terme
+
+| Périmètre | Fonctionnalités |
+
+|---|---|
+| MVP à valider à Douala | Recherche métier/quartier, liste de prestataires, profils professionnels, recommandations nominatives avec contexte, contact direct par appel/WhatsApp, confirmation de prestation, signalement et contestation |
+| Phase ultérieure — réseau professionnel | Profils enrichis, connexions, abonnements, publications, fil hybride, compétences, réalisations et réseau élargi |
+| Phase ultérieure — écosystème | Pages entreprises et équipes, messagerie, offres d'emploi, candidatures, recherche de talents et opportunités commerciales |
+| Ambition d'expansion | Extension à d'autres villes et pays, vérifications renforcées, réputation portable et services complémentaires |
+
+Le MVP n'est pas un réseau social généraliste. Les fonctionnalités futures ne sont pas autorisées implicitement par leur présence dans la vision.
+
+## 6. Hors périmètre tant que le MVP n'est pas validé
 
 Ne pas construire maintenant :
 
@@ -107,12 +132,11 @@ Ne pas construire maintenant :
 - Application mobile native
 - Extension à toutes les villes
 - Score global avancé
-- Recrutement et entreprises
+- Pages entreprises, équipes et recrutement
 - Bouton Recommander sur les offres d'emploi
+Ces fonctions correspondent aux phases ultérieures. Leur conception peut être documentée, mais leur implémentation attend une décision produit explicite.
 
-Ces fonctions correspondent aux phases 2 ou 3.
-
-## 6. Contraintes fortes
+## 7. Contraintes fortes
 
 - Mobile d'abord.
 - Connexion faible : peu de poids, pas de dépendances lourdes inutiles.
@@ -127,7 +151,7 @@ Ces fonctions correspondent aux phases 2 ou 3.
 - Pas d'emoji dans les interfaces.
 - Tous les contenus de démonstration doivent être clairement identifiés comme illustratifs.
 
-## 7. Architecture technique actuelle
+## 8. Architecture technique actuelle
 
 ### Dépôt
 
@@ -160,7 +184,7 @@ Les écrans d'inscription et de connexion sont rendus par Next.js. Les requêtes
 - SQLite est utilisé localement; Docker déclare MySQL. PostgreSQL est une cible proposée, pas encore configurée.
 - Pages légales séparées
 
-## 8. Routes backend actuelles
+## 9. Routes backend actuelles
 
 ### Authentification
 
@@ -191,7 +215,7 @@ Ces pages sont rendues par Next.js. Laravel ne possède plus de routes ou de vue
 
 Les URLs Next.js `/login` et `/register` rendent les formulaires d’authentification. Laravel conserve l’API et les callbacks OAuth.
 
-## 9. Landing page Next.js
+## 10. Landing page Next.js
 
 La page d'accueil vend la promesse proprement liée à la phase 1 :
 
@@ -225,7 +249,7 @@ Sections principales :
 - Appel à l'action
 - Footer backend existant hors périmètre Next
 
-## 10. Pages d'authentification
+## 11. Pages d'authentification
 
 Les pages Blade de connexion et d'inscription ont été mises à jour.
 
@@ -254,7 +278,7 @@ Fichiers :
 - `backend/resources/views/components/auth/social-providers.blade.php`
 - `backend/resources/css/app.css`
 
-## 11. Identité visuelle
+## 12. Identité visuelle
 
 ### Nom
 
@@ -292,7 +316,7 @@ Règles :
 - L'olive sert au réseau, aux informations de confiance et aux éléments secondaires.
 - Les contrastes doivent rester vérifiés sur les boutons, champs et textes.
 
-## 12. Charte du logo
+## 13. Charte du logo
 
 Direction retenue : monogramme « c. » avec deux filets olive, lockup horizontal.
 
@@ -324,7 +348,7 @@ Référence détaillée :
 - `backend/GUIDE-LOGO.md`
 - `backend/public/MISES-A-JOUR.md`
 
-## 13. Footer actuel
+## 14. Footer actuel
 
 Un footer LinkedIn-like a été demandé puis revu comme une structure plus ingénierie : moins de colonnes marketing, plus de liens légaux simples.
 
@@ -338,7 +362,7 @@ Les liens légaux actuels sont :
 
 Le footer classique ne doit pas apparaître sur `/login` et `/register`.
 
-## 14. Historique chronologique
+## 15. Historique chronologique
 
 ### 25 décembre 2026 — Entretiens de cadrage et vision
 
@@ -445,7 +469,7 @@ Validation :
 - Aucun header ni footer détecté sur `/login` et `/register`.
 - Vérification avec Vite démarré.
 
-## 15. État actuel du dépôt
+## 16. État actuel du dépôt
 
 Fichiers UI importants :
 
@@ -474,7 +498,7 @@ Fichiers de logo :
 
 La documentation centrale est indexée dans `docs/README.md`. Les spécifications produit et techniques y décrivent une cible; elles ne signifient pas que les fonctionnalités sont déjà implémentées.
 
-## 16. Points ouverts
+## 17. Points ouverts
 
 - La recherche métier/quartier n'est pas encore une vraie fonctionnalité dans la phase 1.
 - Les profils prestataires ne sont pas encore gérés.
@@ -488,7 +512,7 @@ La documentation centrale est indexée dans `docs/README.md`. Les spécification
 - Vérifier les erreurs de validation sur tous les formulaires avec des soumissions réelles.
 - Vérifier les callbacks Google et Apple avec de vraies configurations.
 
-## 17. Prochaines étapes recommandées
+## 18. Prochaines étapes recommandées
 
 1. Construire la recherche métier/quartier.
 2. Construire la liste des prestataires.
@@ -499,7 +523,7 @@ La documentation centrale est indexée dans `docs/README.md`. Les spécification
 7. Garder toutes les fonctionnalités hors du périmètre MVP exclues.
 8. Mettre ce journal à jour après chaque étape.
 
-## 18. Commandes utiles
+## 19. Commandes utiles
 
 Frontend Next.js :
 
