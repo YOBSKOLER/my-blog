@@ -6,6 +6,7 @@ const backendApiUrl = (
 const backendOrigin = new URL(backendApiUrl).origin;
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   async rewrites() {

@@ -179,7 +179,7 @@ Ces fonctions correspondent aux phases ultérieures. Leur conception peut être 
 
 La landing Next.js utilise principalement du CSS global. L'ancien contenu de blog démarrage Next.js a été remplacé.
 
-Les écrans d'inscription et de connexion sont rendus par Next.js. Les requêtes de formulaire passent par l'API versionnée Laravel `/api/v1/auth/*`; les anciens chemins `/api/auth/*` restent compatibles. Les pages juridiques sont également rendues par Next.js.
+Les écrans d'inscription, de connexion, de demande et de réinitialisation de mot de passe sont rendus par Next.js. L'authentification SPA utilise les sessions first-party Laravel Sanctum et une protection CSRF explicite; le frontend proxyfie l'API sous sa propre origine. Les nouveaux endpoints passent par `/api/v1/auth/*`; les anciens chemins `/api/auth/*` restent disponibles comme alias. Les pages juridiques sont également rendues par Next.js.
 
 ### Backend Laravel
 
@@ -199,6 +199,9 @@ Les écrans d'inscription et de connexion sont rendus par Next.js. Les requêtes
 - `POST /api/v1/auth/login` : API versionnée de connexion
 - `POST /api/v1/auth/logout` : API versionnée de déconnexion
 - `GET /api/v1/auth/me` : session courante, versionnée
+- `POST /api/v1/auth/forgot-password` : demande anti-énumération d'un lien e-mail
+- `POST /api/v1/auth/reset-password` : consommation d'un jeton à usage unique
+- `GET /sanctum/csrf-cookie` : initialisation CSRF pour le navigateur
 - `POST /api/auth/register` : API d'inscription
 - `POST /api/auth/login` : API de connexion
 - `POST /api/auth/logout` : API de déconnexion
@@ -259,7 +262,7 @@ La landing présente le MVP, mais ses exemples de professionnels et sa recherche
 
 ## 11. Pages d'authentification
 
-Les formulaires sont rendus par Next.js; Laravel conserve les endpoints d'authentification, les sessions et les callbacks OAuth.
+Les formulaires sont rendus par Next.js; Laravel conserve les endpoints d'authentification, les sessions Sanctum et les callbacks OAuth.
 
 Décisions :
 
@@ -275,6 +278,10 @@ Décisions :
 - Monogramme officiel couleur dans le bloc de marque.
 - Inscription avec nom, email, mot de passe et confirmation.
 - Connexion avec email, mot de passe et « Se souvenir de moi ».
+- Mot de passe oublié par lien e-mail à usage unique, valable 30 minutes; réponse identique pour éviter l'énumération des comptes.
+- Réinitialisation sans connexion, suivie d'une connexion explicite; rotation du `remember_token` et invalidation des sessions persistées.
+- Mot de passe minimum de 12 caractères lors de l'inscription et de la réinitialisation.
+- Protection CSRF Sanctum, cookies de session `HttpOnly`/`SameSite=Lax`, limitation des tentatives d'authentification.
 - Liens vers les conditions générales et la confidentialité sur l'inscription.
 - Navigation claire entre les deux formulaires.
 - Responsive mobile : la colonne de marque devient une bannière compacte.
@@ -285,11 +292,15 @@ Fichiers principaux :
 - `frontend/src/app/(auth)/register/page.tsx`
 - `frontend/src/app/(marketing)/layout.tsx`
 - `frontend/src/features/auth/components/`
+- `frontend/src/features/auth/components/ForgotPasswordForm.tsx`
+- `frontend/src/features/auth/components/ResetPasswordForm.tsx`
 - `frontend/src/lib/api/config.ts`
 - `backend/app/Http/Controllers/Api/V1/Auth/AuthController.php`
 - `backend/app/Http/Requests/Api/V1/Auth/`
 - `backend/app/Http/Resources/Api/V1/Auth/UserResource.php`
 - `backend/routes/api/v1/auth.php`
+- `backend/app/Notifications/Auth/ResetPasswordNotification.php`
+- `backend/config/sanctum.php`
 
 ## 12. Identité visuelle
 
@@ -525,6 +536,18 @@ Validation :
 - Vérifications backend : `php artisan test --compact` réussi (12 tests, 52 assertions); `php artisan route:list --path=api -v` affiche les 8 routes versionnées et rétrocompatibles; `php vendor/bin/pint --test ...` réussi. Aucune migration de base de données ou dépendance ajoutée.
 - Limite : Next.js signale encore un `package-lock.json` parent à `C:\Users\dell`; l'avertissement Turbopack n'empêche pas le build. Les sessions SPA, les paramètres production CSRF/CORS/cookies et le sort futur des vues d'articles Blade restent à décider.
 
+### 27 décembre 2026 — Authentification SPA Sanctum et récupération sécurisée
+
+- Installation de Laravel Sanctum pour les sessions SPA first-party; aucun bearer token d'authentification n'est stocké dans le navigateur. Aucun schéma de jetons personnels inutilisé n'est conservé.
+- Activation de `statefulApi()` et du cookie CSRF Sanctum. Les exceptions CSRF globales des anciens endpoints login/register/logout ont été supprimées; seule l'exception existante du retour Apple `form_post` est conservée.
+- Mise en place des vues Next.js de mot de passe oublié et de réinitialisation; API `forgot-password` et `reset-password` appuyées sur le broker officiel Laravel.
+- Choix du lien e-mail à jeton haché, à usage unique et valable 30 minutes; réponse anti-énumération, URL frontend fixe en configuration, throttling, référent désactivé sur l'écran et connexion explicite après réinitialisation.
+- L'e-mail de récupération est envoyé par la queue Laravel. Lors d'un changement réussi : mot de passe minimum 12 caractères, rotation du `remember_token`, purge des sessions stockées en base et déclenchement de l'événement Laravel `PasswordReset`.
+- Ajout des requêtes CSRF du frontend, proxy Next.js de l'API et endpoint Sanctum sous la même origine; configuration CORS avec méthodes et headers autorisés explicites. Recommandations de déploiement HTTPS, cookies Secure et e-mail transactionnel consignées.
+- Fichiers modifiés : `backend/composer.json`, `backend/composer.lock`, `backend/bootstrap/app.php`, `backend/app/`, `backend/config/auth.php`, `backend/config/cors.php`, `backend/config/sanctum.php`, `backend/routes/api/`, `backend/tests/Feature/Http/Controllers/Api/V1/Auth/AuthControllerTest.php`, `frontend/src/app/`, `frontend/src/features/auth/`, `frontend/src/lib/api/config.ts`, `frontend/next.config.ts`, `frontend/dockerfile`, `.env.example`, `docker-compose.yml`, `docs/api/authentication.md`, `docs/architecture/`, `README.md`.
+- Vérifications : résultats des tests API/OAuth, lint et build frontend, routes Sanctum/API et Pint à renseigner après validation finale.
+- Points ouverts : définir les domaines HTTPS de production, cookies, fournisseur e-mail transactionnel, worker supervisé et déploiement de sessions partagées; examiner les avis `composer audit` sans appliquer de mise à jour automatique.
+
 ## 16. État actuel du dépôt
 
 Fichiers UI importants :
@@ -562,6 +585,7 @@ La documentation centrale est indexée dans `docs/README.md`. Les spécification
 - Les profils prestataires ne sont pas encore gérés.
 - La recommandation responsable n'est pas encore un flux complet.
 - L'inscription reste basée sur email/mot de passe côté Laravel ; la vision finale prévoit aussi le numéro vérifié.
+- La réinitialisation du mot de passe utilise un lien e-mail en développement; la livraison effective dépend d'une configuration SMTP/API transactionnelle propre à l'environnement.
 - Le parcours WhatsApp n'est pas encore implémenté.
 - Mobile Money n'est pas encore intégré.
 - Les pages légales existent, mais leur contenu doit être vérifié juridiquement.

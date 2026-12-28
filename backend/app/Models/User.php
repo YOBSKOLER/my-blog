@@ -24,7 +24,7 @@ class User extends Authenticatable
         return $this->hasMany(SocialAccount::class);
     }
 
-    public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
+    public function sendPasswordResetNotification(#[\SensitiveParameter] $token)
     {
         $this->notify(new ResetPasswordNotification($token));
     }

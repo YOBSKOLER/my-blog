@@ -2,15 +2,16 @@
 
 namespace App\Notifications\Auth;
 
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class ResetPasswordNotification extends Notification
+class ResetPasswordNotification extends Notification implements ShouldQueue
 {
-    public function __construct(private readonly string $token)
-    {
-        //
-    }
+    use Queueable;
+
+    public function __construct(private readonly string $token) {}
 
     /**
      * @return array<int, string>

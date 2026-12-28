@@ -208,6 +208,13 @@ class AuthControllerTest extends TestCase
         $this->assertNotSame($oldRememberToken, $user->remember_token);
         $this->assertDatabaseMissing('password_reset_tokens', ['email' => $user->email]);
         $this->assertDatabaseMissing('sessions', ['id' => 'existing-session']);
+
+        $this->postJson('/api/v1/auth/reset-password', [
+            'token' => $token,
+            'email' => $user->email,
+            'password' => 'another-secure-password',
+            'password_confirmation' => 'another-secure-password',
+        ])->assertUnprocessable();
     }
 
     public function test_reset_password_rejects_an_expired_or_invalid_token_without_changing_the_password(): void

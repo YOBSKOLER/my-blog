@@ -52,7 +52,7 @@ Les modèles restent dans `app/Models`, selon les conventions Laravel actuelles.
 - Les contrôleurs d’API, Form Requests et Resources sont organisés sous le namespace versionné `Api/V1`.
 - Authentification SPA via Sanctum et guard de session `web`; aucun jeton bearer pour le navigateur.
 - La validation renvoie `422` avec les clés `message` et `errors`; les données utilisateur passent par `UserResource`.
-- La récupération du mot de passe utilise le broker et les jetons hachés Laravel; l’URL de notification utilise l’origine frontend de configuration.
+- La récupération du mot de passe utilise le broker et les jetons hachés Laravel; la notification d’URL est placée en file d’attente et utilise l’origine frontend de configuration.
 - Les endpoints listés comme futurs dans les spécifications ne sont pas réputés implémentés.
 
 ## Routes web historiques
@@ -63,8 +63,8 @@ Les callbacks OAuth restent des routes web Laravel, car ils gèrent les redirect
 
 Sanctum est installé pour les sessions SPA first-party. `statefulApi()` active le middleware Sanctum, `/sanctum/csrf-cookie` initialise le jeton et les endpoints d’authentification restent soumis à CSRF. Le callback Apple conserve une exception limitée pour son retour `form_post`.
 
-L’accès oublié utilise le broker Laravel : lien par e-mail à usage unique, expiration 30 minutes, throttling, réponse anti-énumération et URL frontend fixe. La réinitialisation change le `remember_token` et supprime les sessions en base. La mise en production exige HTTPS, origines/domaine cookie cohérents, fournisseur mail réel et session partagée entre instances.
+L’accès oublié utilise le broker Laravel : lien par e-mail à usage unique, expiration 30 minutes, throttling, réponse anti-énumération et URL frontend fixe. L’e-mail est envoyé par la queue Laravel. La réinitialisation change le `remember_token` et supprime les sessions en base; le middleware Sanctum `AuthenticateSession` invalide également les sessions dont le secret de mot de passe a changé. La mise en production exige HTTPS, origines/domaine cookie cohérents, fournisseur mail réel, worker de queue et session partagée entre instances.
 
 ## Choix de persistance
 
-SQLite est utilisé dans les tests et le développement local; Docker déclare MySQL. PostgreSQL, UUID, Redis et les services asynchrones ne sont pas considérés comme configurés. Toute migration correspondante exige une décision, un plan et des tests dédiés. L’authentification SPA n’utilise pas les tokens personnels Sanctum; le schéma `personal_access_tokens` ne doit être conservé que si un client mobile ou tiers en a réellement besoin.
+SQLite est utilisé dans les tests et le développement local; Docker déclare MySQL. PostgreSQL, UUID, Redis et un worker de queue supervisé en production ne sont pas considérés comme configurés. Toute migration correspondante exige une décision, un plan et des tests dédiés. L’authentification SPA n’utilise pas les tokens personnels Sanctum; la migration `personal_access_tokens` n’est donc pas activée.

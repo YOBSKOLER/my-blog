@@ -12,7 +12,7 @@ Next.js expose l’API et le cookie CSRF sous sa propre origine avec des rewrite
 - `POST /api/v1/auth/register` : créer un compte et ouvrir une session.
 - `POST /api/v1/auth/login` : ouvrir une session et régénérer son identifiant.
 - `POST /api/v1/auth/logout` : invalider une session authentifiée.
-- `GET /api/v1/auth/me` : retourner l’utilisateur courant ou `null`.
+- `GET /api/v1/auth/me` : retourner l’utilisateur courant; une session absente reçoit `401`.
 - `POST /api/v1/auth/forgot-password` : envoyer une demande de lien de réinitialisation.
 - `POST /api/v1/auth/reset-password` : vérifier le jeton et changer le mot de passe.
 
@@ -25,7 +25,7 @@ Le parcours utilise le broker officiel Laravel et un lien envoyé à l’adresse
 1. L’utilisateur saisit son adresse e-mail dans `/forgot-password`.
 2. La réponse est identique qu’un compte existe ou non, afin de limiter l’énumération des comptes. Un lien n’est envoyé que si l’adresse existe.
 3. Le jeton est conservé sous forme hachée en base, expire après 30 minutes et ne peut être utilisé qu’une fois. Le broker limite également la fréquence d’émission par compte.
-4. Le lien mène à `/reset-password/{token}` sur l’origine frontend configurée. L’adresse e-mail est encodée dans l’URL; l’URL n’est jamais construite depuis l’en-tête `Host` reçu.
+4. Le lien, envoyé par la queue Laravel, mène à `/reset-password/{token}` sur l’origine frontend configurée. L’adresse e-mail est encodée dans l’URL; l’URL n’est jamais construite depuis l’en-tête `Host` reçu.
 5. Le nouveau mot de passe et sa confirmation sont validés côté Laravel; 12 caractères minimum. À la réussite, Laravel change aussi le `remember_token`, supprime les sessions utilisateur stockées en base et consomme le jeton.
 6. En cas de lien invalide ou expiré, l’utilisateur doit demander un nouveau lien. Le serveur ne révèle pas si l’adresse du compte existe.
 
@@ -38,6 +38,7 @@ La page de réinitialisation interdit l’indexation et le référent (`no-refer
 - Configurer `SANCTUM_STATEFUL_DOMAINS` avec les seuls hôtes frontend autorisés, ports inclus en développement.
 - Fixer `FRONTEND_URL` et `NEXT_PUBLIC_BACKEND_URL` sur les origines HTTPS attendues; `API_URL` est l’URL backend accessible par le processus Next.js. Aucun de ces paramètres ne doit être piloté par l’utilisateur.
 - Configurer un fournisseur d’e-mail transactionnel réel; `MAIL_MAILER=log` sert au développement uniquement. Surveiller les rebonds et protéger les journaux, qui ne doivent pas exposer les liens ou jetons.
+- Exécuter un worker Laravel supervisé pour la queue des notifications; surveiller les échecs et protéger le stockage de la queue, qui contient temporairement le lien de réinitialisation.
 - Conserver un moteur de session partagé et durable (base ou Redis) pour une instance multi-réplicas. La suppression directe des sessions lors d’une réinitialisation nécessite le driver de session `database`; avec un autre driver, conserver la vérification `AuthenticateSession` et vérifier l’invalidation globale au déploiement.
 - Vérifier la configuration CORS limitée aux origines frontend exactes si des appels cross-origin directs sont autorisés. Ne jamais combiner credentials avec `*`.
 - Mettre en place des journaux d’audit sans mot de passe, cookie, jeton CSRF ou jeton de réinitialisation.
