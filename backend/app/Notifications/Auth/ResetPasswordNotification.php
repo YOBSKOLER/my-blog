@@ -9,6 +9,7 @@ class ResetPasswordNotification extends Notification
 {
     public function __construct(private readonly string $token)
     {
+        //
     }
 
     /**

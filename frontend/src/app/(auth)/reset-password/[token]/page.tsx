@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ResetPasswordForm from "@/features/auth/components/ResetPasswordForm";
 
 export const metadata: Metadata = {
@@ -8,6 +9,20 @@ export const metadata: Metadata = {
 };
 
 export default async function ResetPasswordPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ email?: string }>;
+}) {
+  return (
+    <Suspense fallback={<main className="auth-page" aria-busy="true" />}>
+      <ResetPasswordContent params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function ResetPasswordContent({
   params,
   searchParams,
 }: {

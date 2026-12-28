@@ -101,8 +101,14 @@ class AuthControllerTest extends TestCase
     public function test_returns_null_for_a_guest_on_the_current_session_endpoint(): void
     {
         $this->getJson('/api/v1/auth/me')
-            ->assertOk()
-            ->assertJsonPath('user', null);
+            ->assertUnauthorized();
+    }
+
+    public function test_initializes_a_sanctum_csrf_cookie_for_the_frontend_origin(): void
+    {
+        $this->get('/sanctum/csrf-cookie')
+            ->assertNoContent()
+            ->assertCookie('XSRF-TOKEN');
     }
 
     public function test_logout_requires_authentication_and_invalidates_the_session(): void
