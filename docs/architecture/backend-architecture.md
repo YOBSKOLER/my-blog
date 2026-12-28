@@ -52,7 +52,7 @@ Les modèles restent dans `app/Models`, selon les conventions Laravel actuelles.
 - Les contrôleurs d’API, Form Requests et Resources sont organisés sous le namespace versionné `Api/V1`.
 - Authentification SPA via Sanctum et guard de session `web`; aucun jeton bearer pour le navigateur.
 - La validation renvoie `422` avec les clés `message` et `errors`; les données utilisateur passent par `UserResource`.
-- La récupération du mot de passe utilise le broker et les jetons hachés Laravel; la notification d’URL est placée en file d’attente et utilise l’origine frontend de configuration.
+- La récupération du mot de passe utilise le broker et les jetons hachés Laravel; la notification d’URL est placée en file d’attente, utilise l’origine frontend de configuration, et place le jeton dans un fragment non transmis au serveur.
 - Les endpoints listés comme futurs dans les spécifications ne sont pas réputés implémentés.
 
 ## Routes web historiques

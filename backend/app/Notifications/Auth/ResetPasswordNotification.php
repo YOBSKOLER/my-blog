@@ -25,8 +25,8 @@ class ResetPasswordNotification extends Notification implements ShouldQueue
     {
         $email = $notifiable->getEmailForPasswordReset();
         $url = rtrim((string) config('app.frontend_url'), '/')
-            .'/reset-password/'.rawurlencode($this->token)
-            .'?email='.rawurlencode($email);
+            .'/reset-password#token='.rawurlencode($this->token)
+            .'&email='.rawurlencode($email);
 
         return (new MailMessage)
             ->subject('Réinitialisation de votre mot de passe — Le Carnet')

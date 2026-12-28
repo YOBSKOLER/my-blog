@@ -149,8 +149,10 @@ class AuthControllerTest extends TestCase
             function (ResetPasswordNotification $notification) use ($user): bool {
                 $url = $notification->toMail($user)->actionUrl;
 
-                return str_starts_with($url, 'http://localhost:3000/reset-password/')
-                    && str_contains($url, '?email=ada%40example.com');
+                return str_starts_with($url, 'http://localhost:3000/reset-password#')
+                    && str_contains($url, 'token=')
+                    && str_contains($url, 'email=ada%40example.com')
+                    && ! str_contains($url, '?');
             },
         );
     }

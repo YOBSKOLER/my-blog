@@ -21,6 +21,7 @@ services:
       dockerfile: dockerfile
       args:
         API_URL: http://nginx/api/v1
+        NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
     ports:
       - "3000:3000"
     environment:
@@ -29,6 +30,13 @@ services:
       - NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
     depends_on:
       - nginx
+
+  queue:
+    build: ./backend
+    env_file: ./backend/.env
+    command: php artisan queue:work --tries=3 --timeout=90
+    depends_on:
+      - db
 
   db:
     image: mysql:8

@@ -25,11 +25,11 @@ Le parcours utilise le broker officiel Laravel et un lien envoyé à l’adresse
 1. L’utilisateur saisit son adresse e-mail dans `/forgot-password`.
 2. La réponse est identique qu’un compte existe ou non, afin de limiter l’énumération des comptes. Un lien n’est envoyé que si l’adresse existe.
 3. Le jeton est conservé sous forme hachée en base, expire après 30 minutes et ne peut être utilisé qu’une fois. Le broker limite également la fréquence d’émission par compte.
-4. Le lien, envoyé par la queue Laravel, mène à `/reset-password/{token}` sur l’origine frontend configurée. L’adresse e-mail est encodée dans l’URL; l’URL n’est jamais construite depuis l’en-tête `Host` reçu.
+4. Le lien, envoyé par la queue Laravel, mène à `/reset-password` sur l’origine frontend configurée; le jeton et l’adresse sont placés dans le fragment `#` de l’URL. Le fragment n’est pas transmis dans la requête HTTP, et la page l’efface de l’historique après lecture. L’URL n’est jamais construite depuis l’en-tête `Host` reçu.
 5. Le nouveau mot de passe et sa confirmation sont validés côté Laravel; 12 caractères minimum. À la réussite, Laravel change aussi le `remember_token`, supprime les sessions utilisateur stockées en base et consomme le jeton.
 6. En cas de lien invalide ou expiré, l’utilisateur doit demander un nouveau lien. Le serveur ne révèle pas si l’adresse du compte existe.
 
-La page de réinitialisation interdit l’indexation et le référent (`no-referrer`) afin de réduire les fuites du jeton. Elle n’intègre aucun script d’analyse tiers.
+La page de réinitialisation interdit l’indexation et le référent (`no-referrer`) afin de réduire les fuites du jeton. Le fragment n’est pas transmis aux journaux serveur et la page n’intègre aucun script d’analyse tiers.
 
 ## Préparation requise avant production
 
