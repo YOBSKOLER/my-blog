@@ -1534,6 +1534,33 @@ textarea {
   text-align: center;
 }
 
+.auth-success {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid rgb(85 112 90 / 28%);
+  border-radius: 5px;
+  color: #3f5943;
+  background: rgb(85 112 90 / 8%);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.auth-help {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.auth-forgot-link {
+  justify-self: end;
+  margin-top: -8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .auth-providers {
   display: grid;
   gap: 10px;

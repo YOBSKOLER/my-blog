@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import BrandMark from "@/components/brand/BrandMark";
-import { apiBaseUrl, backendBaseUrl } from "@/lib/api/config";
+import AuthPageShell from "@/features/auth/components/AuthPageShell";
+import { backendBaseUrl, postAuth } from "@/lib/api/config";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -20,16 +20,11 @@ export default function RegisterPage() {
 
     const form = new FormData(event.currentTarget);
     try {
-      const response = await fetch(`${apiBaseUrl}/auth/register`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: form.get("name"),
-          email: form.get("email"),
-          password: form.get("password"),
-          password_confirmation: form.get("password_confirmation"),
-        }),
+      const response = await postAuth("register", {
+        name: String(form.get("name")),
+        email: String(form.get("email")),
+        password: String(form.get("password")),
+        password_confirmation: String(form.get("password_confirmation")),
       });
       const data = await response.json();
 
@@ -48,22 +43,11 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="auth-page">
-      <aside className="auth-visual">
-        <Link href="/" className="auth-brand" aria-label="Le Carnet — accueil">
-          <BrandMark variant="monogram" className="auth-brand-mark" />
-          <strong>Le Carnet</strong>
-        </Link>
-        <div className="auth-visual-copy">
-          <p>Construire une relation vérifiable</p>
-          <h1>Votre carnet commence ici.</h1>
-          <span>Recommandez des professionnels fiables et retrouvez les contacts utiles de votre quartier.</span>
-        </div>
-        <p className="auth-visual-footer">Lancement pilote à Douala</p>
-      </aside>
-
-      <section className="auth-panel">
-        <div className="auth-form-shell">
+    <AuthPageShell
+      title="Votre carnet commence ici."
+      description="Recommandez des professionnels fiables et retrouvez les contacts utiles de votre quartier."
+      footer="Lancement pilote à Douala"
+    >
           <div className="auth-heading">
             <p>Votre place dans le carnet</p>
             <h2>Créer votre compte.</h2>
@@ -92,7 +76,7 @@ export default function RegisterPage() {
             </label>
             <label>
               <span>Mot de passe</span>
-              <input type="password" name="password" placeholder="8 caractères minimum" autoComplete="new-password" required />
+              <input type="password" name="password" placeholder="12 caractères minimum" autoComplete="new-password" minLength={12} required />
               {fieldErrors.password && <small>{fieldErrors.password.join(" ")}</small>}
             </label>
             <label>
@@ -106,8 +90,6 @@ export default function RegisterPage() {
               Vous avez déjà un compte ? <Link href="/login">Se connecter</Link>
             </p>
           </form>
-        </div>
-      </section>
-    </main>
+    </AuthPageShell>
   );
 }

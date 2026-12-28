@@ -35,7 +35,7 @@ Les fonctionnalités futures ne disposent pas de dossiers vides. L'authentificat
 
 ## État du produit
 
-La landing page, les formulaires de connexion et d'inscription ainsi que les pages juridiques sont rendus par Next.js. Laravel fournit les endpoints d'authentification et les intégrations OAuth.
+La landing page, les formulaires de connexion et d'inscription, ainsi que la demande et la réinitialisation du mot de passe sont rendus par Next.js. Laravel fournit les endpoints d'authentification, les sessions SPA Sanctum, les liens de récupération par e-mail et les intégrations OAuth.
 
 La recherche réelle par métier et quartier, les profils prestataires et le parcours complet de recommandation et de confirmation restent à construire. Les exemples affichés dans les interfaces sont illustratifs et ne constituent pas des données de traction ou un annuaire opérationnel.
 

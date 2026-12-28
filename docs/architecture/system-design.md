@@ -45,8 +45,9 @@ Cette architecture est une cible, pas une déclaration que tous ses composants e
 - Le frontend Next.js et les API Laravel coexistent.
 - Le dépôt utilise Laravel 13 selon `backend/composer.json`; toute référence à Laravel 12 dans les notes initiales est informative et ne doit pas faire rétrograder le framework.
 - Le schéma/configuration courant utilise SQLite localement; `docker-compose.yml` déclare MySQL. PostgreSQL est la cible proposée dans les spécifications mais **n’est pas encore raccordé**. Choisir et configurer un moteur avant les migrations de domaine.
-- Sanctum est recommandé pour une authentification SPA par cookies, mais son installation et sa configuration ne sont pas attestées par les fichiers actuels. Ne pas prétendre qu’il est actif.
-- Le flux d’authentification actuel s’appuie sur des sessions Laravel. Les routes `/api/v1/auth/*` sont versionnées et les anciennes routes `/api/auth/*` restent disponibles comme alias; CSRF, origines, domaines de cookies et environnement de déploiement doivent encore être revus avant la production.
+- Sanctum est installé pour l’authentification SPA par sessions first-party; le navigateur n’utilise pas de jeton bearer.
+- Les routes `/api/v1/auth/*` couvrent inscription, connexion, déconnexion, session courante et récupération/réinitialisation du mot de passe. Les anciennes routes de session `/api/auth/*` restent disponibles comme alias.
+- Le frontend proxyfie l’API et le cookie CSRF sous sa propre origine. La production doit utiliser HTTPS, un domaine parent contrôlé commun au frontend/backend, un cookie Secure et un fournisseur d’e-mail transactionnel.
 - La messagerie, les offres d’emploi, la recherche avancée et le fil hybride restent des objectifs.
 
 ## Principes de déploiement

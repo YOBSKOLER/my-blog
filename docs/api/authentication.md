@@ -1,46 +1,47 @@
 # Authentification API
 
-## État de l’implémentation
+## Choix d’architecture
 
-Le frontend Next.js appelle les endpoints de session versionnés :
+Le navigateur Next.js est une SPA first-party authentifiée par les sessions Laravel via Laravel Sanctum. Aucun bearer token n’est stocké dans le navigateur : cela évite d’exposer un secret durable au JavaScript et bénéficie de la protection CSRF et des cookies `HttpOnly`.
 
-- `POST /api/v1/auth/register`
-- `POST /api/v1/auth/login`
-- `POST /api/v1/auth/logout`
-- `GET /api/v1/auth/me`
+Next.js expose l’API et le cookie CSRF sous sa propre origine avec des rewrites vers Laravel. Les mutations commencent par `GET /sanctum/csrf-cookie`, puis envoient le cookie `XSRF-TOKEN` dans `X-XSRF-TOKEN`. Les cookies d’authentification restent `HttpOnly`, SameSite `Lax`; les mutations restent protégées par CSRF. Les callbacks OAuth restent des redirections web Laravel.
 
-Les anciennes routes restent temporairement disponibles comme alias de compatibilité :
+## Endpoints
 
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `POST /api/auth/logout`
-- `GET /api/auth/me`
+- `GET /sanctum/csrf-cookie` : initialiser le cookie CSRF.
+- `POST /api/v1/auth/register` : créer un compte et ouvrir une session.
+- `POST /api/v1/auth/login` : ouvrir une session et régénérer son identifiant.
+- `POST /api/v1/auth/logout` : invalider une session authentifiée.
+- `GET /api/v1/auth/me` : retourner l’utilisateur courant ou `null`.
+- `POST /api/v1/auth/forgot-password` : envoyer une demande de lien de réinitialisation.
+- `POST /api/v1/auth/reset-password` : vérifier le jeton et changer le mot de passe.
 
-Le flux social utilise les routes web Laravel `/auth/{provider}/redirect` et `/auth/{provider}/callback`. Les écrans de connexion et d’inscription sont rendus par Next.js. Les réponses de validation conservent les clés `message` et `errors`; les informations utilisateur publiques sont sérialisées par une Resource.
+Les anciennes routes `/api/auth/{register,login,logout,me}` restent des alias de compatibilité; le frontend utilise les routes versionnées. Les routes de connexion, inscription, déconnexion, demande et changement de mot de passe sont limitées en débit.
 
-## Cible SPA
+## Mot de passe oublié et récupération
 
-La recommandation est d’utiliser Laravel Sanctum en mode SPA avec cookies first-party et protection CSRF plutôt que d’introduire JWT sans besoin identifié. Sanctum n’est pas déclaré comme dépendance dans l’état du projet documenté; vérifier son installation avant d’appliquer cette cible.
+Le parcours utilise le broker officiel Laravel et un lien envoyé à l’adresse déjà enregistrée :
 
-En production, documenter et configurer ensemble :
+1. L’utilisateur saisit son adresse e-mail dans `/forgot-password`.
+2. La réponse est identique qu’un compte existe ou non, afin de limiter l’énumération des comptes. Un lien n’est envoyé que si l’adresse existe.
+3. Le jeton est conservé sous forme hachée en base, expire après 30 minutes et ne peut être utilisé qu’une fois. Le broker limite également la fréquence d’émission par compte.
+4. Le lien mène à `/reset-password/{token}` sur l’origine frontend configurée. L’adresse e-mail est encodée dans l’URL; l’URL n’est jamais construite depuis l’en-tête `Host` reçu.
+5. Le nouveau mot de passe et sa confirmation sont validés côté Laravel; 12 caractères minimum. À la réussite, Laravel change aussi le `remember_token`, supprime les sessions utilisateur stockées en base et consomme le jeton.
+6. En cas de lien invalide ou expiré, l’utilisateur doit demander un nouveau lien. Le serveur ne révèle pas si l’adresse du compte existe.
 
-- Domaines frontend/API et domaines first-party Sanctum.
-- Origines CORS explicites avec credentials (aucun wildcard credentials).
-- Initialisation du cookie CSRF et envoi du token sur les mutations.
-- `Secure`, `HttpOnly`, `SameSite` et portée des cookies.
-- HTTPS, gestion des sessions et rotation après connexion.
-- Limitation des tentatives, vérification email/téléphone et récupération de compte.
+La page de réinitialisation interdit l’indexation et le référent (`no-referrer`) afin de réduire les fuites du jeton. Elle n’intègre aucun script d’analyse tiers.
 
-Ne pas désactiver CSRF globalement pour « faire fonctionner » les formulaires. Les endpoints login/register/logout doivent avoir des protections alignées sur la stratégie de session retenue.
+## Préparation requise avant production
 
-## Contrats actuels
-
-Inscription : nom, email, mot de passe et confirmation. Connexion : email, mot de passe et option de mémorisation. Les erreurs de validation retournent `422` avec `message` et `errors`; les clients envoient des credentials de session. Les endpoints utilisent des Form Requests versionnés et les données utilisateur sont renvoyées via `UserResource`.
-
-Le modèle d’authentification cible inclut plus tard des identifiants publics uniques et potentiellement téléphone vérifié. Cela requiert migrations, vérification et parcours de récupération; ne pas confondre vérification du numéro avec sa publication.
+- Servir frontend et backend en HTTPS; activer `SESSION_SECURE_COOKIE=true`.
+- Héberger frontend et API sous le même domaine parent HTTPS (par exemple `app.example.com` et `api.example.com`) et définir `SESSION_DOMAIN=.example.com`. Ne pas exposer le cookie à des sous-domaines non fiables.
+- Configurer `SANCTUM_STATEFUL_DOMAINS` avec les seuls hôtes frontend autorisés, ports inclus en développement.
+- Fixer `FRONTEND_URL` et `NEXT_PUBLIC_BACKEND_URL` sur les origines HTTPS attendues; `API_URL` est l’URL backend accessible par le processus Next.js. Aucun de ces paramètres ne doit être piloté par l’utilisateur.
+- Configurer un fournisseur d’e-mail transactionnel réel; `MAIL_MAILER=log` sert au développement uniquement. Surveiller les rebonds et protéger les journaux, qui ne doivent pas exposer les liens ou jetons.
+- Conserver un moteur de session partagé et durable (base ou Redis) pour une instance multi-réplicas. La suppression directe des sessions lors d’une réinitialisation nécessite le driver de session `database`; avec un autre driver, conserver la vérification `AuthenticateSession` et vérifier l’invalidation globale au déploiement.
+- Vérifier la configuration CORS limitée aux origines frontend exactes si des appels cross-origin directs sont autorisés. Ne jamais combiner credentials avec `*`.
+- Mettre en place des journaux d’audit sans mot de passe, cookie, jeton CSRF ou jeton de réinitialisation.
 
 ## OAuth
 
-Google et Apple démarrent et reviennent sur Laravel, qui valide l’identité sociale, crée ou associe un compte selon les règles de vérification, régénère la session puis redirige vers le frontend. L’URL frontend doit être une configuration d’environnement autorisée et fixe; ne pas accepter une URL de retour arbitraire du client (risque d’open redirect).
-
-Les erreurs OAuth peuvent être affichées par Next.js, mais ne doivent pas contenir de tokens ou données sensibles.
+Google et Apple démarrent et reviennent sur Laravel, qui valide l’identité sociale, crée ou associe un compte selon les règles de vérification, régénère la session puis redirige vers `FRONTEND_URL`. Ne pas accepter une URL de retour arbitraire du client. Le flux Apple `form_post` conserve son exception CSRF limitée au callback OAuth; les APIs d’authentification ne sont pas exclues de CSRF.

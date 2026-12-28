@@ -19,6 +19,8 @@ backend/
 │       │   ├── Api/V1/Auth/
 │       │   └── Web/Posts/
 │       └── Resources/Api/V1/Auth/
+├── app/Notifications/Auth/
+├── config/sanctum.php
 ├── routes/
 │   ├── api.php
 │   ├── api/v1/auth.php
@@ -46,9 +48,11 @@ Les modèles restent dans `app/Models`, selon les conventions Laravel actuelles.
 
 - Les nouveaux endpoints sont versionnés sous `/api/v1`.
 - L’authentification de session est exposée sous `/api/v1/auth`.
-- Les anciennes routes `/api/auth/*` restent des alias rétrocompatibles; les nouveaux appels frontend ciblent la version v1.
+- Les anciennes routes `/api/auth/{register,login,logout,me}` restent des alias rétrocompatibles; les nouveaux appels frontend ciblent la version v1.
 - Les contrôleurs d’API, Form Requests et Resources sont organisés sous le namespace versionné `Api/V1`.
+- Authentification SPA via Sanctum et guard de session `web`; aucun jeton bearer pour le navigateur.
 - La validation renvoie `422` avec les clés `message` et `errors`; les données utilisateur passent par `UserResource`.
+- La récupération du mot de passe utilise le broker et les jetons hachés Laravel; l’URL de notification utilise l’origine frontend de configuration.
 - Les endpoints listés comme futurs dans les spécifications ne sont pas réputés implémentés.
 
 ## Routes web historiques
@@ -57,8 +61,10 @@ Les callbacks OAuth restent des routes web Laravel, car ils gèrent les redirect
 
 ## Authentification et sécurité
 
-Le dépôt utilise des sessions Laravel et ne déclare pas Sanctum comme dépendance. La migration de session SPA, la stratégie CSRF/CORS/cookies, les origines de production et les limitations de tentatives restent à valider avant publication. Les exceptions CSRF actuelles sont explicites pour les mutations d’authentification; elles ne doivent pas être généralisées.
+Sanctum est installé pour les sessions SPA first-party. `statefulApi()` active le middleware Sanctum, `/sanctum/csrf-cookie` initialise le jeton et les endpoints d’authentification restent soumis à CSRF. Le callback Apple conserve une exception limitée pour son retour `form_post`.
+
+L’accès oublié utilise le broker Laravel : lien par e-mail à usage unique, expiration 30 minutes, throttling, réponse anti-énumération et URL frontend fixe. La réinitialisation change le `remember_token` et supprime les sessions en base. La mise en production exige HTTPS, origines/domaine cookie cohérents, fournisseur mail réel et session partagée entre instances.
 
 ## Choix de persistance
 
-SQLite est utilisé dans les tests et le développement local; Docker déclare MySQL. PostgreSQL, UUID, Sanctum, Redis et les services asynchrones ne sont pas considérés comme configurés. Toute migration correspondante exige une décision, un plan et des tests dédiés.
+SQLite est utilisé dans les tests et le développement local; Docker déclare MySQL. PostgreSQL, UUID, Redis et les services asynchrones ne sont pas considérés comme configurés. Toute migration correspondante exige une décision, un plan et des tests dédiés. L’authentification SPA n’utilise pas les tokens personnels Sanctum; le schéma `personal_access_tokens` ne doit être conservé que si un client mobile ou tiers en a réellement besoin.

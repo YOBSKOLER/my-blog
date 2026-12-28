@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
-import BrandMark from "@/components/brand/BrandMark";
-import { apiBaseUrl, backendBaseUrl } from "@/lib/api/config";
+import AuthPageShell from "@/features/auth/components/AuthPageShell";
+import { backendBaseUrl, postAuth } from "@/lib/api/config";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const socialError = searchParams.get("error");
+  const passwordReset = searchParams.get("passwordReset") === "success";
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -22,15 +23,10 @@ function LoginForm() {
 
     const form = new FormData(event.currentTarget);
     try {
-      const response = await fetch(`${apiBaseUrl}/auth/login`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          email: form.get("email"),
-          password: form.get("password"),
-          remember: form.get("remember") === "1",
-        }),
+      const response = await postAuth("login", {
+        email: String(form.get("email")),
+        password: String(form.get("password")),
+        remember: form.get("remember") === "1",
       });
       const data = await response.json();
 
@@ -49,27 +45,21 @@ function LoginForm() {
   }
 
   return (
-    <main className="auth-page">
-      <aside className="auth-visual">
-        <Link href="/" className="auth-brand" aria-label="Le Carnet — accueil">
-          <BrandMark variant="monogram" className="auth-brand-mark" />
-          <strong>Le Carnet</strong>
-        </Link>
-        <div className="auth-visual-copy">
-          <p>Votre réseau, près de chez vous</p>
-          <h1>Retrouvez les bonnes adresses.</h1>
-          <span>Trouvez un professionnel recommandé par quelqu’un dont le nom reste visible.</span>
-        </div>
-        <p className="auth-visual-footer">Douala · Bonamoussadi · Makepe · Akwa · Bonapriso · Bonanjo</p>
-      </aside>
-
-      <section className="auth-panel">
-        <div className="auth-form-shell">
+    <AuthPageShell
+      title="Retrouvez les bonnes adresses."
+      description="Trouvez un professionnel recommandé par quelqu’un dont le nom reste visible."
+      footer="Douala · Bonamoussadi · Makepe · Akwa · Bonapriso · Bonanjo"
+    >
           <div className="auth-heading">
             <p>Bienvenue dans le carnet</p>
             <h2>Heureux de vous revoir.</h2>
           </div>
 
+          {passwordReset && (
+            <p className="auth-success" role="status">
+              Votre mot de passe a été modifié. Vous pouvez vous connecter.
+            </p>
+          )}
           {(error || socialError) && <p className="auth-error" role="alert">{error || socialError}</p>}
 
           <div className="auth-providers">
@@ -89,6 +79,9 @@ function LoginForm() {
               <input type="password" name="password" placeholder="Votre mot de passe" autoComplete="current-password" required />
               {fieldErrors.password && <small>{fieldErrors.password.join(" ")}</small>}
             </label>
+            <Link className="auth-forgot-link" href="/forgot-password">
+              Mot de passe oublié ?
+            </Link>
             <label className="auth-checkbox">
               <input type="checkbox" name="remember" value="1" />
               Se souvenir de moi
@@ -100,9 +93,7 @@ function LoginForm() {
               Nouveau sur Le Carnet ? <Link href="/register">Créer un compte</Link>
             </p>
           </form>
-        </div>
-      </section>
-    </main>
+    </AuthPageShell>
   );
 }
 
