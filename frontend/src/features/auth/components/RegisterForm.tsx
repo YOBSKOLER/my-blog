@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import AuthPageShell from "@/features/auth/components/AuthPageShell";
-import { backendBaseUrl, postAuth } from "@/lib/api/config";
+import AuthProviders from "@/features/auth/components/AuthProviders";
+import { postAuth } from "@/lib/api/config";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -55,10 +56,7 @@ export default function RegisterPage() {
 
           {error && <p className="auth-error" role="alert">{error}</p>}
 
-          <div className="auth-providers">
-            <a href={`${backendBaseUrl}/auth/google/redirect`}><span>Continuer avec Google</span></a>
-            <a href={`${backendBaseUrl}/auth/apple/redirect`}><span>Continuer avec Apple</span></a>
-          </div>
+          <AuthProviders />
           <p className="auth-legal">
             En continuant, vous acceptez nos <Link href="/legal/conditions-generales">conditions générales</Link> et notre <Link href="/legal/confidentialite">politique de confidentialité</Link>.
           </p>
@@ -66,24 +64,24 @@ export default function RegisterPage() {
           <form className="auth-form" onSubmit={handleSubmit}>
             <label>
               <span>Nom complet</span>
-              <input type="text" name="name" placeholder="Entrez votre nom" autoComplete="name" required autoFocus />
-              {fieldErrors.name && <small>{fieldErrors.name.join(" ")}</small>}
+              <input id="register-name" type="text" name="name" placeholder="Entrez votre nom" autoComplete="name" required autoFocus aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "register-name-error" : undefined} />
+              {fieldErrors.name && <small id="register-name-error">{fieldErrors.name.join(" ")}</small>}
             </label>
             <label>
               <span>Adresse e-mail</span>
-              <input type="email" name="email" placeholder="vous@exemple.com" autoComplete="email" required />
-              {fieldErrors.email && <small>{fieldErrors.email.join(" ")}</small>}
+              <input id="register-email" type="email" name="email" placeholder="vous@exemple.com" autoComplete="email" required aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "register-email-error" : undefined} />
+              {fieldErrors.email && <small id="register-email-error">{fieldErrors.email.join(" ")}</small>}
             </label>
             <label>
               <span>Mot de passe</span>
-              <input type="password" name="password" placeholder="12 caractères minimum" autoComplete="new-password" minLength={12} required />
-              {fieldErrors.password && <small>{fieldErrors.password.join(" ")}</small>}
+              <input id="register-password" type="password" name="password" placeholder="12 caractères minimum" autoComplete="new-password" minLength={12} required aria-invalid={Boolean(fieldErrors.password)} aria-describedby={fieldErrors.password ? "register-password-error" : undefined} />
+              {fieldErrors.password && <small id="register-password-error">{fieldErrors.password.join(" ")}</small>}
             </label>
             <label>
               <span>Confirmer le mot de passe</span>
               <input type="password" name="password_confirmation" placeholder="Retapez votre mot de passe" autoComplete="new-password" required />
             </label>
-            <button type="submit" className="button auth-submit" disabled={submitting}>
+            <button type="submit" className="button auth-submit" disabled={submitting} aria-busy={submitting}>
               {submitting ? "Création…" : "Créer mon compte"}
             </button>
             <p className="auth-switch">

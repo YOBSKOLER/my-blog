@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import AuthPageShell from "@/features/auth/components/AuthPageShell";
 import ResetPasswordLinkForm from "@/features/auth/components/ResetPasswordLinkForm";
 
 export const metadata: Metadata = {
@@ -10,7 +11,19 @@ export const metadata: Metadata = {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<main className="auth-page" aria-busy="true" />}>
+    <Suspense
+      fallback={
+        <AuthPageShell
+          title="Récupérez votre accès en toute sécurité."
+          description="Le lien de réinitialisation est personnel et à usage unique."
+          footer="Votre compte reste protégé."
+        >
+          <p className="auth-help" role="status" aria-busy="true">
+            Vérification du lien…
+          </p>
+        </AuthPageShell>
+      }
+    >
       <ResetPasswordLinkForm />
     </Suspense>
   );

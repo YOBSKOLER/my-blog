@@ -1,6 +1,6 @@
 # Le Carnet — journal de projet et contexte IA
 
-Dernière mise à jour : 28 décembre 2026
+Dernière mise à jour : 29 décembre 2026
 
 Ce fichier est le journal de référence du projet. Toute décision importante, toute modification fonctionnelle, toute modification visuelle et toute validation devront y être ajoutées après chaque mise à jour.
 
@@ -556,6 +556,17 @@ Validation :
 - Un avertissement Next.js non bloquant signale le `package-lock.json` situé hors du dépôt (`C:\\Users\\dell`).
 - Fichiers livrés pour cette mise à jour : `backend/composer.lock`, `CONTEXTE-LE-CARNET.md`.
 - Aucun push effectué; le commit local de cette mise à jour doit être créé après validation finale.
+
+### 29 décembre 2026 — Interfaces Next.js d'authentification
+
+- Harmonisation des parcours Next.js de connexion, inscription, demande de réinitialisation et nouveau mot de passe, y compris les états de chargement et de lien invalide.
+- Ajout des icônes Google et Apple aux boutons OAuth existants, sans modifier les callbacks ni la logique d'authentification Laravel.
+- Association des erreurs de validation aux champs avec `aria-invalid` et `aria-describedby`; ajout d'un état occupé sur les boutons de soumission et d'un focus visible pour les champs.
+- Vérification visuelle dans le navigateur des écrans de connexion, mot de passe oublié et lien de réinitialisation invalide. Les URLs locales `/login`, `/forgot-password` et `/reset-password` répondent en HTTP 200.
+- Vérifications finales : `npm run lint` et `npm run build` réussis; `php artisan test --compact` réussi (18 tests, 74 assertions); les six routes `/api/v1/auth/*` attendues sont enregistrées; `git diff --check` réussi.
+- Le build Next.js affiche toujours un avertissement non bloquant sur un `package-lock.json` hors du dépôt (`C:\\Users\\dell`).
+- Fichiers modifiés : `frontend/src/app/(auth)/reset-password/page.tsx`, `frontend/src/app/globals.css`, `frontend/src/features/auth/components/`, `CONTEXTE-LE-CARNET.md`.
+- Commit local demandé; aucun push.
 
 ## 16. État actuel du dépôt
 

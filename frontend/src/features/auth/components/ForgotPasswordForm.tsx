@@ -7,6 +7,7 @@ import { postAuth } from "@/lib/api/config";
 
 export default function ForgotPasswordForm() {
   const [error, setError] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -14,6 +15,7 @@ export default function ForgotPasswordForm() {
     event.preventDefault();
     setSubmitting(true);
     setError("");
+    setEmailError("");
 
     const form = new FormData(event.currentTarget);
 
@@ -25,6 +27,7 @@ export default function ForgotPasswordForm() {
 
       if (!response.ok) {
         setError(data.message ?? "Impossible de traiter cette demande.");
+        setEmailError(data.errors?.email?.join(" ") ?? "");
         return;
       }
 
@@ -62,14 +65,23 @@ export default function ForgotPasswordForm() {
             <label>
               <span>Adresse e-mail</span>
               <input
+                id="forgot-email"
                 type="email"
                 name="email"
                 autoComplete="email"
                 required
                 autoFocus
+                aria-invalid={Boolean(emailError)}
+                aria-describedby={emailError ? "forgot-email-error" : undefined}
               />
+              {emailError && <small id="forgot-email-error">{emailError}</small>}
             </label>
-            <button className="button auth-submit" type="submit" disabled={submitting}>
+            <button
+              className="button auth-submit"
+              type="submit"
+              disabled={submitting}
+              aria-busy={submitting}
+            >
               {submitting ? "Envoi…" : "Recevoir le lien"}
             </button>
           </form>

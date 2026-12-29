@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import AuthPageShell from "@/features/auth/components/AuthPageShell";
 import ResetPasswordForm from "@/features/auth/components/ResetPasswordForm";
 
 export default function ResetPasswordLinkForm() {
@@ -32,25 +33,29 @@ export default function ResetPasswordLinkForm() {
 
   if (!credentials) {
     return (
-      <main className="auth-page">
-        <section className="auth-panel">
-          <div className="auth-form-shell">
-            {ready ? (
-              <p className="auth-error" role="alert">
-                Ce lien est incomplet ou invalide. Demandez un nouveau lien de
-                réinitialisation.
-              </p>
-            ) : (
-              <p className="auth-help" role="status" aria-busy="true">
-                Vérification du lien…
-              </p>
-            )}
-            <p className="auth-switch">
-              <Link href="/forgot-password">Demander un nouveau lien</Link>
-            </p>
-          </div>
-        </section>
-      </main>
+      <AuthPageShell
+        title="Récupérez votre accès en toute sécurité."
+        description="Le lien de réinitialisation est personnel et à usage unique."
+        footer="Votre compte reste protégé."
+      >
+        <div className="auth-heading">
+          <p>Sécurisation du compte</p>
+          <h2>{ready ? "Lien indisponible." : "Vérification du lien…"}</h2>
+        </div>
+        {ready ? (
+          <p className="auth-error" role="alert">
+            Ce lien est incomplet ou invalide. Demandez un nouveau lien de
+            réinitialisation.
+          </p>
+        ) : (
+          <p className="auth-help" role="status" aria-busy="true">
+            Vérification du lien…
+          </p>
+        )}
+        <p className="auth-switch">
+          <Link href="/forgot-password">Demander un nouveau lien</Link>
+        </p>
+      </AuthPageShell>
     );
   }
 

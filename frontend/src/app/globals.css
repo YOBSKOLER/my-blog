@@ -1567,14 +1567,25 @@ textarea {
 }
 
 .auth-providers a {
-  display: grid;
+  display: flex;
   min-height: 48px;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
   border: 1px solid #d6d5cd;
   border-radius: 5px;
   background: var(--surface);
   font-size: 14px;
   font-weight: 600;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.auth-provider-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
 }
 
 .auth-providers a:hover {
@@ -1624,6 +1635,16 @@ textarea {
   font-weight: 400;
 }
 
+.auth-form input:focus-visible {
+  outline: 3px solid rgb(85 112 90 / 35%);
+  outline-offset: 2px;
+  border-color: var(--olive);
+}
+
+.auth-form input[aria-invalid="true"] {
+  border-color: var(--coral-dark);
+}
+
 .auth-form label small {
   color: var(--coral-dark);
   font-size: 12px;
@@ -1652,6 +1673,10 @@ textarea {
 .auth-submit:disabled {
   cursor: wait;
   opacity: 0.68;
+}
+
+.auth-form > label > small {
+  margin-top: -2px;
 }
 
 .auth-switch,
