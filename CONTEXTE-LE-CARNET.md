@@ -1,6 +1,6 @@
 # Le Carnet — journal de projet et contexte IA
 
-Dernière mise à jour : 27 décembre 2026
+Dernière mise à jour : 28 décembre 2026
 
 Ce fichier est le journal de référence du projet. Toute décision importante, toute modification fonctionnelle, toute modification visuelle et toute validation devront y être ajoutées après chaque mise à jour.
 
@@ -547,6 +547,15 @@ Validation :
 - Fichiers modifiés : `backend/composer.json`, `backend/composer.lock`, `backend/bootstrap/app.php`, `backend/app/`, `backend/config/auth.php`, `backend/config/cors.php`, `backend/config/sanctum.php`, `backend/routes/api/`, `backend/tests/Feature/Http/Controllers/Api/V1/Auth/AuthControllerTest.php`, `frontend/src/app/`, `frontend/src/features/auth/`, `frontend/src/lib/api/config.ts`, `frontend/next.config.ts`, `frontend/dockerfile`, `.env.example`, `docker-compose.yml`, `docs/api/authentication.md`, `docs/architecture/`, `README.md`.
 - Vérifications : `php artisan test --compact` réussi (18 tests, 74 assertions); `npm run lint` et `npm run build` réussis, avec `/forgot-password` et `/reset-password` générées; `php vendor/bin/pint --test ...` réussi; les routes Sanctum CSRF et API versionnées sont enregistrées.
 - Points ouverts : définir les domaines HTTPS de production, cookies, fournisseur e-mail transactionnel et déploiement de sessions partagées; le worker de queue est inclus dans Docker Compose mais doit être supervisé en production; `composer audit` relève 88 avis sur 14 paquets existants, à traiter séparément sans mise à jour automatique dans cette intervention.
+
+### 28 décembre 2026 — Correctifs des dépendances d'authentification
+
+- Mise à jour du lockfile Composer pour appliquer les correctifs de sécurité des dépendances, notamment Laravel Framework 13.49.0, `egulias/email-validator` 4.0.7 et `league/commonmark` 2.12.0. Ces deux dernières mises à niveau corrigent les avis identifiés après la première actualisation.
+- Le contrôle de sécurité exécuté à la fin de `composer update` n'a signalé aucun avis. Les exécutions indépendantes ultérieures de `composer audit` ont échoué à cause des délais DNS/HTTP vers Packagist; elles ne constituent pas une confirmation indépendante.
+- Vérifications après les mises à niveau : `php artisan test --compact` réussi (18 tests, 74 assertions); Pint réussi; `npm run lint` et `npm run build` réussis; `docker compose config --quiet` et `git diff --check` réussis.
+- Un avertissement Next.js non bloquant signale le `package-lock.json` situé hors du dépôt (`C:\\Users\\dell`).
+- Fichiers livrés pour cette mise à jour : `backend/composer.lock`, `CONTEXTE-LE-CARNET.md`.
+- Aucun push effectué; le commit local de cette mise à jour doit être créé après validation finale.
 
 ## 16. État actuel du dépôt
 
