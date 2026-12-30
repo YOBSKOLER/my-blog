@@ -53,8 +53,9 @@ export default function ResetPasswordForm({
 
   return (
     <AuthPageShell
-      title="Choisissez un nouveau mot de passe."
-      description="Votre lien sécurisé ne peut être utilisé qu’une seule fois."
+      variant="reset"
+      title="Nouveau mot de passe."
+      description="Choisissez un nouveau mot de passe pour accéder à votre compte."
       footer="Ne communiquez jamais ce lien à une autre personne."
     >
       <div className="auth-heading">

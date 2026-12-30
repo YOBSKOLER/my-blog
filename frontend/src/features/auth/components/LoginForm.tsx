@@ -47,9 +47,11 @@ function LoginForm() {
 
   return (
     <AuthPageShell
-      title="Retrouvez les bonnes adresses."
-      description="Trouvez un professionnel recommandé par quelqu’un dont le nom reste visible."
-      footer="Douala · Bonamoussadi · Makepe · Akwa · Bonapriso · Bonanjo"
+      variant="login"
+      title="Les relations ouvrent des portes."
+      highlight="La confiance construit la réputation."
+      description="Rejoignez Le Carnet et connectez-vous à un réseau professionnel fiable au Cameroun."
+      footer="Un réseau professionnel de confiance, ancré à Douala."
     >
       <div className="auth-heading">
         <p>Bienvenue dans le carnet</p>
@@ -134,9 +136,11 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <AuthPageShell
-          title="Retrouvez les bonnes adresses."
-          description="Trouvez un professionnel recommandé par quelqu’un dont le nom reste visible."
-          footer="Douala · Bonamoussadi · Makepe · Akwa · Bonapriso · Bonanjo"
+          variant="login"
+          title="Les relations ouvrent des portes."
+          highlight="La confiance construit la réputation."
+          description="Rejoignez Le Carnet et connectez-vous à un réseau professionnel fiable au Cameroun."
+          footer="Un réseau professionnel de confiance, ancré à Douala."
         >
           <p className="auth-help" role="status" aria-busy="true">
             Chargement de la connexion…

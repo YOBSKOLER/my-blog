@@ -14,7 +14,8 @@ export default function ResetPasswordPage() {
     <Suspense
       fallback={
         <AuthPageShell
-          title="Récupérez votre accès en toute sécurité."
+          variant="reset"
+          title="Nouveau mot de passe."
           description="Le lien de réinitialisation est personnel et à usage unique."
           footer="Votre compte reste protégé."
         >

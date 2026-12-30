@@ -34,6 +34,7 @@ export default function ResetPasswordLinkForm() {
   if (!credentials) {
     return (
       <AuthPageShell
+        variant="reset"
         title="Récupérez votre accès en toute sécurité."
         description="Le lien de réinitialisation est personnel et à usage unique."
         footer="Votre compte reste protégé."

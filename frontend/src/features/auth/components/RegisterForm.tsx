@@ -12,6 +12,7 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [registered, setRegistered] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,7 +36,7 @@ export default function RegisterPage() {
         return;
       }
 
-      router.push("/");
+      setRegistered(true);
     } catch {
       setError("Le serveur d’authentification est inaccessible.");
     } finally {
@@ -43,10 +44,39 @@ export default function RegisterPage() {
     }
   }
 
+  if (registered) {
+    return (
+      <AuthPageShell
+        variant="success"
+        title="Compte créé avec"
+        highlight="succès !"
+        description="Votre espace personnel est prêt. Bienvenue dans Le Carnet."
+        footer="Le Carnet · Douala, Cameroun"
+      >
+        <div className="auth-heading">
+          <p>Bienvenue dans Le Carnet</p>
+          <h2>Tout est prêt.</h2>
+        </div>
+        <p className="auth-success" role="status">
+          Votre compte a été créé. Vous pouvez maintenant découvrir Le Carnet.
+        </p>
+        <button
+          className="button auth-submit"
+          type="button"
+          onClick={() => router.push("/")}
+        >
+          Accéder à mon espace <span aria-hidden="true">→</span>
+        </button>
+      </AuthPageShell>
+    );
+  }
+
   return (
     <AuthPageShell
-      title="Votre carnet commence ici."
-      description="Recommandez des professionnels fiables et retrouvez les contacts utiles de votre quartier."
+      variant="register"
+      title="Construisons ensemble"
+      highlight="un réseau professionnel fort."
+      description="Inscrivez-vous et faites partie d’une communauté qui avance grâce aux recommandations de confiance."
       footer="Lancement pilote à Douala"
     >
           <div className="auth-heading">
@@ -61,7 +91,7 @@ export default function RegisterPage() {
             En continuant, vous acceptez nos <Link href="/legal/conditions-generales">conditions générales</Link> et notre <Link href="/legal/confidentialite">politique de confidentialité</Link>.
           </p>
 
-          <form className="auth-form" onSubmit={handleSubmit}>
+          <form className="auth-form auth-form-register" onSubmit={handleSubmit}>
             <label>
               <span>Nom complet</span>
               <input id="register-name" type="text" name="name" placeholder="Entrez votre nom" autoComplete="name" required autoFocus aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "register-name-error" : undefined} />
