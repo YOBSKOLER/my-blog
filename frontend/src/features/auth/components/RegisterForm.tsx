@@ -12,7 +12,6 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [registered, setRegistered] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,39 +35,12 @@ export default function RegisterPage() {
         return;
       }
 
-      setRegistered(true);
+      router.push("/account-created");
     } catch {
       setError("Le serveur d’authentification est inaccessible.");
     } finally {
       setSubmitting(false);
     }
-  }
-
-  if (registered) {
-    return (
-      <AuthPageShell
-        variant="success"
-        title="Compte créé avec"
-        highlight="succès !"
-        description="Votre espace personnel est prêt. Bienvenue dans Le Carnet."
-        footer="Le Carnet · Douala, Cameroun"
-      >
-        <div className="auth-heading">
-          <p>Bienvenue dans Le Carnet</p>
-          <h2>Tout est prêt.</h2>
-        </div>
-        <p className="auth-success" role="status">
-          Votre compte a été créé. Vous pouvez maintenant découvrir Le Carnet.
-        </p>
-        <button
-          className="button auth-submit"
-          type="button"
-          onClick={() => router.push("/")}
-        >
-          Accéder à mon espace <span aria-hidden="true">→</span>
-        </button>
-      </AuthPageShell>
-    );
   }
 
   return (

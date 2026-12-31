@@ -30,7 +30,6 @@ export default function AuthPageShell({
             <BrandMark variant="lockup" className="auth-brand-lockup" />
           </Link>
           <div className="auth-visual-copy">
-            <p>Le Carnet · Douala, Cameroun</p>
             <h1>
               {title}
               {highlight && <span>{highlight}</span>}
