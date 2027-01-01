@@ -52,7 +52,6 @@ export default function ResetPasswordForm({
   }
 
   return (
-    
     <AuthPageShell
       variant="reset"
       title="Nouveau mot de passe."
