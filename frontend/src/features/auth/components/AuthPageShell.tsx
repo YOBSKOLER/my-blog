@@ -9,6 +9,7 @@ type AuthPageShellProps = Readonly<{
   title: string;
   description: string;
   footer: string;
+  eyebrow?: string;
   highlight?: string;
   variant?: AuthVisualVariant;
   children: ReactNode;
@@ -18,6 +19,7 @@ export default function AuthPageShell({
   title,
   description,
   footer,
+  eyebrow = "Le Carnet · Douala",
   highlight,
   variant = "login",
   children,
@@ -30,6 +32,7 @@ export default function AuthPageShell({
             <BrandMark variant="lockup" className="auth-brand-lockup" />
           </Link>
           <div className="auth-visual-copy">
+            <p>{eyebrow}</p>
             <h1>
               {title}
               {highlight && <span>{highlight}</span>}

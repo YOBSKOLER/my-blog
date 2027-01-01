@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type AuthIllustrationProps = Readonly<{
   variant: "login" | "register" | "forgot" | "reset" | "success";
 }>;
@@ -9,22 +11,29 @@ export default function AuthIllustration({ variant }: AuthIllustrationProps) {
       aria-hidden="true"
     >
       {variant === "login" && (
-        <img src="/illustration/ville_connexion.png" alt="Login Illustration" />
+        <Image
+          src="/illustration/ville_connexion.png"
+          alt=""
+          width={400}
+          height={260}
+        />
       )}
       {variant === "register" && (
-        <img
+        <Image
           src="/illustration/femme_inscription.png"
-          alt="register Illustration"
+          alt=""
+          width={400}
+          height={260}
         />
       )}
       {variant === "forgot" && (
-        <img src="/illustration/cadenas.svg" alt="forgot Illustration" />
+        <Image src="/illustration/cadenas.svg" alt="" width={400} height={260} />
       )}
       {variant === "reset" && (
-        <img src="/illustration/avion.svg" alt="reset Illustration" />
+        <Image src="/illustration/avion.svg" alt="" width={400} height={260} />
       )}
       {variant === "success" && (
-        <img src="/illustration/success.svg" alt="success Illustration" />
+        <Image src="/illustration/succes.svg" alt="" width={400} height={260} />
       )}
     </div>
   );

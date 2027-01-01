@@ -50,8 +50,8 @@ function LoginForm() {
       variant="login"
       title="Les relations ouvrent des portes."
       highlight="La confiance construit la réputation."
-      description="Rejoignez Le Carnet et connectez-vous à un réseau professionnel fiable au Cameroun."
-      footer="Un réseau professionnel de confiance, ancré à Douala."
+      description="Retrouvez les professionnels recommandés par votre réseau, dans les quartiers de Douala."
+      footer="Les bonnes adresses circulent mieux ensemble."
     >
       <div className="auth-heading">
         <p>Bienvenue dans le carnet</p>
@@ -84,7 +84,6 @@ function LoginForm() {
             placeholder="vous@exemple.com"
             autoComplete="email"
             required
-            autoFocus
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "login-email-error" : undefined}
           />
@@ -139,8 +138,8 @@ export default function LoginPage() {
           variant="login"
           title="Les relations ouvrent des portes."
           highlight="La confiance construit la réputation."
-          description="Rejoignez Le Carnet et connectez-vous à un réseau professionnel fiable au Cameroun."
-          footer="Un réseau professionnel de confiance, ancré à Douala."
+          description="Retrouvez les professionnels recommandés par votre réseau, dans les quartiers de Douala."
+          footer="Les bonnes adresses circulent mieux ensemble."
         >
           <p className="auth-help" role="status" aria-busy="true">
             Chargement de la connexion…
