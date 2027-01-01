@@ -76,7 +76,6 @@ export default function ResetPasswordForm({
             autoComplete="new-password"
             minLength={12}
             required
-            autoFocus
             aria-invalid={Boolean(fieldErrors.password)}
             aria-describedby={fieldErrors.password ? "reset-password-error" : undefined}
           />

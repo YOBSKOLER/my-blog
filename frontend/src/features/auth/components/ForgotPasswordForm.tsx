@@ -123,7 +123,6 @@ export default function ForgotPasswordForm() {
                 name="email"
                 autoComplete="email"
                 required
-                autoFocus
                 aria-invalid={Boolean(emailError)}
                 aria-describedby={emailError ? "forgot-email-error" : undefined}
               />

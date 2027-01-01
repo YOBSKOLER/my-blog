@@ -35,8 +35,8 @@ export default function ResetPasswordLinkForm() {
     return (
       <AuthPageShell
         variant="reset"
-        title="Récupérez votre accès en toute sécurité."
-        description="Le lien de réinitialisation est personnel et à usage unique."
+        title="Un lien pour reprendre la main."
+        description="Ouvrez le lien de réinitialisation reçu par e-mail pour choisir un nouveau mot de passe."
         footer="Votre compte reste protégé."
       >
         <div className="auth-heading">
